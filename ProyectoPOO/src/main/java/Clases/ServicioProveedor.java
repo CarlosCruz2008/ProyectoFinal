@@ -1,39 +1,37 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package Clases;
 
-/**
- *
- * @author DELL
- */
+
 public class ServicioProveedor {
     private String descripcion; 
     private CategoriaServicio categoria; 
     private double costoUnitario; 
-    private String unidadCobro; //podria ser un enum este atributo tmb 
+    private UnidadCobro unidadCobro;
 
     
-    public ServicioProveedor(String descripcion, CategoriaServicio categoria, double costoUnitario, String unidadCobro){
+    public ServicioProveedor(String descripcion, CategoriaServicio categoria, double costoUnitario, UnidadCobro unidadCobro){
         this.categoria= categoria; 
         this.costoUnitario= costoUnitario; 
         this.descripcion= descripcion; 
         this.unidadCobro= unidadCobro;
     }
     
-    //falta la clase Evento para tomar los atributos de ahi y terminar metodo
-    public double UnidadCobro(){
-        double total= 0.0; 
-        
-        if(unidadCobro.equalsIgnoreCase("Por Invitado")){
-            
+    public double calcularCobroo(Evento evento){
+
+        if(unidadCobro !=null && evento != null){
+        switch (unidadCobro) {
+            case POR_HORA:
+                return costoUnitario * evento.getDuracionHorasEvento();
+                
+            case POR_EVENTO:
+                return costoUnitario;
+                
+            case POR_INVITADO:
+                return costoUnitario * evento.getCantidadInvitados();
         }
-        
-        
-        return total; 
+        }
+        return 0;
     }
-    
     
     public String getDescripcion() {
         return descripcion;
@@ -59,16 +57,12 @@ public class ServicioProveedor {
         this.costoUnitario = costoUnitario;
     }
 
-    public String getUnidadDeCobro() {
+    public UnidadCobro getUnidadCobro() {
         return unidadCobro;
     }
 
-    public void setUnidadDeCobro(String unidadDeCobro) {
-        this.unidadCobro = unidadDeCobro;
+    public void setUnidadCobro(UnidadCobro unidadCobro) {
+        this.unidadCobro = unidadCobro;
     }
-    
-    
-    
-    
-    
+ 
 }
