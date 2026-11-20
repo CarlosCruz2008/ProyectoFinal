@@ -7,7 +7,7 @@ public class Proveedor {
     private String nombre; 
     private String contacto;  
     private boolean activo; 
-    private ArrayList<ServicioProveedor> listaServicios; 
+    private ArrayList<ServicioProveedor> listaServicios;
 
     public Proveedor(String nombre, String contacto, boolean activo, ArrayList<ServicioProveedor> listaServicios) {
         this.nombre = nombre;
