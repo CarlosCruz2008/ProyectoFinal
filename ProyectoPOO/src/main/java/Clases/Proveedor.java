@@ -4,20 +4,20 @@ package Clases;
 import java.util.ArrayList;
 
 public class Proveedor {
-    private String nombre; 
+    private String nombreRazonSocial; 
     private String contacto;  
     private boolean activo; 
     private ArrayList<ServicioProveedor> listaServicios;
 
-    public Proveedor(String nombre, String contacto, boolean activo, ArrayList<ServicioProveedor> listaServicios) {
-        this.nombre = nombre;
+    public Proveedor(String nombreRazonSocial, String contacto, boolean activo, ArrayList<ServicioProveedor> listaServicios) {
+        this.nombreRazonSocial = nombreRazonSocial;
         this.contacto = contacto;
         this.activo = activo;
         this.listaServicios = listaServicios;
     }
 
-    public String getNombre() {
-        return nombre;
+    public String getNombreRazonSocial() {
+        return nombreRazonSocial;
     }
 
     public String getContacto() {
@@ -32,8 +32,8 @@ public class Proveedor {
         return listaServicios;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setNombreRazonSocial(String nombre) {
+        this.nombreRazonSocial = nombre;
     }
 
     public void setContacto(String contacto) {
