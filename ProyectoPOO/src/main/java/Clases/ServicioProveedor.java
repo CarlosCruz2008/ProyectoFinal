@@ -11,12 +11,13 @@ public class ServicioProveedor {
     
     public ServicioProveedor(String descripcion, CategoriaServicio categoria, double costoUnitario, UnidadCobro unidadCobro){
         this.categoria= categoria; 
-        this.costoUnitario= costoUnitario; 
         this.descripcion= descripcion; 
         this.unidadCobro= unidadCobro;
+        
+        setCostoUnitario(costoUnitario);
     }
     
-    public double calcularCobroo(Evento evento){
+    public double calcularCobro(Evento evento){
 
         if(unidadCobro !=null && evento != null){
         switch (unidadCobro) {
@@ -54,7 +55,9 @@ public class ServicioProveedor {
     }
 
     public void setCostoUnitario(double costoUnitario) {
+        if (costoUnitario>0){
         this.costoUnitario = costoUnitario;
+        }
     }
 
     public UnidadCobro getUnidadCobro() {

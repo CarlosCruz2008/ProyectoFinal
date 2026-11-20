@@ -26,10 +26,11 @@ public class Evento {
         this.contactoCliente = contactoCliente;
         this.tipoEvento = tipoEvento;
         this.fechaHoraEvento = fechaHoraEvento;
-        this.duracionHorasEvento = duracionHorasEvento;
         this.lugarEvento = lugarEvento;
-        this.cantidadInvitados = cantidadInvitados;
         this.estadoEvento = estadoEvento;
+        
+        setDuracionHorasEvento(duracionHorasEvento);
+        setCantidadInvitados(cantidadInvitados);
     }
 
     public String getNombreEvento() {
@@ -77,7 +78,9 @@ public class Evento {
     }
 
     public void setDuracionHorasEvento(int duracionHorasEvento) {
+        if(duracionHorasEvento>0){
         this.duracionHorasEvento = duracionHorasEvento;
+        }
     }
 
     public String getLugarEvento() {
@@ -93,7 +96,9 @@ public class Evento {
     }
 
     public void setCantidadInvitados(int cantidadInvitados) {
+        if(cantidadInvitados>0){
         this.cantidadInvitados = cantidadInvitados;
+        }
     }
 
     public EstadoEvento getEstadoEvento() {
