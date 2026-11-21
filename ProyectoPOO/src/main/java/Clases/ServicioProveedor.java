@@ -1,8 +1,10 @@
 
 package Clases;
 
+import java.io.Serializable;
 
-public class ServicioProveedor {
+
+public class ServicioProveedor implements Serializable{
     private String descripcion; 
     private CategoriaServicio categoria; 
     private double costoUnitario; 

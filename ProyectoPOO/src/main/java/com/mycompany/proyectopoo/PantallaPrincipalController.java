@@ -21,7 +21,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 
 public class PantallaPrincipalController implements Initializable {
     
-    public static ObservableList<Evento> eventos = FXCollections.observableArrayList();;
+    public static ObservableList<Evento> eventos;
     
     @FXML
     private ComboBox<Month> cboMeses;
@@ -53,11 +53,12 @@ public class PantallaPrincipalController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        eventos = FXCollections.observableArrayList();
         cboMeses.setItems(FXCollections.observableArrayList(Month.values()));
         cboMeses.setValue(LocalDate.now().getMonth());
         
         
-        //Carga eventos que esten guardados en el archivo Eventos.txt, debe crearse 
+
         try(ObjectInputStream flujoEntrada = new ObjectInputStream(new FileInputStream(NombresArchivos.ARCHIVO_EVENTOS.getTexto()))){
            while(true){
                eventos.add((Evento)flujoEntrada.readObject());
@@ -75,6 +76,13 @@ public class PantallaPrincipalController implements Initializable {
         clmLugarEvento.setCellValueFactory(new PropertyValueFactory<>("lugarEvento"));
         clmcantidadInvitados.setCellValueFactory(new PropertyValueFactory<>("cantidadInvitados"));
         clmCostoFinal.setCellValueFactory(new PropertyValueFactory<>("costoTotal"));
+        
+        System.out.println(eventos.size());
     }    
+    
+    @FXML
+    private void cambiarEdicion() throws IOException {
+        App.setRoot("PantallaEdicionEvento");
+    }
 
 }

@@ -70,6 +70,11 @@
                   <Insets top="10.0" />
                </VBox.margin>
             </Button>
+            <Button fx:id="btnVolver" mnemonicParsing="false" onAction="#cambiarPrincipal" prefHeight="25.0" prefWidth="169.0" text="Volver">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </Button>
          </children>
       </VBox>
    </children>

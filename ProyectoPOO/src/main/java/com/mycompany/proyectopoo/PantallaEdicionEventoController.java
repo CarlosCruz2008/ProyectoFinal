@@ -115,4 +115,8 @@ public class PantallaEdicionEventoController implements Initializable {
            e.getMessage();
        }
    }
+    @FXML
+    private void cambiarPrincipal() throws IOException {
+        App.setRoot("PantallaPrincipal");
+    }
 }
