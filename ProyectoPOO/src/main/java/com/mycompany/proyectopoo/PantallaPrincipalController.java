@@ -21,7 +21,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 
 public class PantallaPrincipalController implements Initializable {
     
-    private ObservableList<Evento> eventos;
+    public static ObservableList<Evento> eventos = FXCollections.observableArrayList();;
     
     @FXML
     private ComboBox<Month> cboMeses;
@@ -56,7 +56,6 @@ public class PantallaPrincipalController implements Initializable {
         cboMeses.setItems(FXCollections.observableArrayList(Month.values()));
         cboMeses.setValue(LocalDate.now().getMonth());
         
-        eventos = FXCollections.observableArrayList();
         
         //Carga eventos que esten guardados en el archivo Eventos.txt, debe crearse 
         try(ObjectInputStream flujoEntrada = new ObjectInputStream(new FileInputStream(NombresArchivos.ARCHIVO_EVENTOS.getTexto()))){

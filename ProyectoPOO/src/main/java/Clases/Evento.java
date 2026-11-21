@@ -2,7 +2,9 @@
 package Clases;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 
 
 public class Evento implements Serializable{
@@ -11,24 +13,26 @@ public class Evento implements Serializable{
     private String nombreCliente;
     private String contactoCliente;
     private TipoEvento tipoEvento;
-    private LocalDateTime fechaHoraEvento;
+    private LocalDate fechaEvento;
     private int duracionHorasEvento;
     private String lugarEvento;
     private int cantidadInvitados;
     private EstadoEvento estadoEvento;
+    
+    private ArrayList<ServicioProveedor> serviciosEvento;
 
     public Evento(String nombreEvento, String nombreCliente, 
             String contactoCliente, TipoEvento tipoEvento, 
-            LocalDateTime fechaHoraEvento, int duracionHorasEvento, 
-            String lugarEvento, int cantidadInvitados, EstadoEvento estadoEvento) {
+            LocalDate fechaEvento, int duracionHorasEvento, 
+            String lugarEvento, int cantidadInvitados) {
         
+        serviciosEvento = new ArrayList<>();
         this.nombreEvento = nombreEvento;
         this.nombreCliente = nombreCliente;
         this.contactoCliente = contactoCliente;
         this.tipoEvento = tipoEvento;
-        this.fechaHoraEvento = fechaHoraEvento;
+        this.fechaEvento = fechaEvento;
         this.lugarEvento = lugarEvento;
-        this.estadoEvento = estadoEvento;
         
         setDuracionHorasEvento(duracionHorasEvento);
         setCantidadInvitados(cantidadInvitados);
@@ -66,12 +70,12 @@ public class Evento implements Serializable{
         this.tipoEvento = tipoEvento;
     }
 
-    public LocalDateTime getFechaHoraEvento() {
-        return fechaHoraEvento;
+    public LocalDate getFechaEvento() {
+        return fechaEvento;
     }
 
-    public void setFechaHoraEvento(LocalDateTime fechaHoraEvento) {
-        this.fechaHoraEvento = fechaHoraEvento;
+    public void setFechaEvento(LocalDate fechaEvento) {
+        this.fechaEvento = fechaEvento;
     }
 
     public int getDuracionHorasEvento() {
@@ -109,9 +113,19 @@ public class Evento implements Serializable{
     public void setEstadoEvento(EstadoEvento estadoEvento) {
         this.estadoEvento = estadoEvento;
     }
+
+    public ArrayList<ServicioProveedor> getServiciosEvento() {
+        return serviciosEvento;
+    }
+
+    public void setServiciosEvento(ArrayList<ServicioProveedor> serviciosEvento) {
+        this.serviciosEvento = serviciosEvento;
+    }
     
     
-    
+    public void agregarSerivicio(ServicioProveedor servicio){
+        serviciosEvento.add(servicio);
+    }
     
     
 }
