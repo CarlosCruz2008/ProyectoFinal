@@ -6,8 +6,7 @@ public enum EstadoEvento {
     COTIZADO("Cotizado"),
     CONFIRMADO("Confirmado"),
     REALIZADO("Realizado"),
-    CANCELADO("Cancelado"),
-    PENDIENTE("Pendiente");
+    CANCELADO("Cancelado");
 
     private final String texto;
 

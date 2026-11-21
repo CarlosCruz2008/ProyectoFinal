@@ -3,7 +3,7 @@ package Clases;
 
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 
 
@@ -14,6 +14,7 @@ public class Evento implements Serializable{
     private String contactoCliente;
     private TipoEvento tipoEvento;
     private LocalDate fechaEvento;
+    private LocalTime horaEvento;
     private int duracionHorasEvento;
     private String lugarEvento;
     private int cantidadInvitados;
@@ -23,16 +24,17 @@ public class Evento implements Serializable{
 
     public Evento(String nombreEvento, String nombreCliente, 
             String contactoCliente, TipoEvento tipoEvento, 
-            LocalDate fechaEvento, int duracionHorasEvento, 
+            LocalDate fechaEvento,int hora,int minuto, int duracionHorasEvento, 
             String lugarEvento, int cantidadInvitados) {
         
-        this.estadoEvento = EstadoEvento.PENDIENTE;
+        this.estadoEvento = EstadoEvento.COTIZADO;
         this.serviciosEvento = new ArrayList<>();
         this.nombreEvento = nombreEvento;
         this.nombreCliente = nombreCliente;
         this.contactoCliente = contactoCliente;
         this.tipoEvento = tipoEvento;
         this.fechaEvento = fechaEvento;
+        this.horaEvento = LocalTime.of(hora,minuto);
         this.lugarEvento = lugarEvento;
         
         setDuracionHorasEvento(duracionHorasEvento);
@@ -78,6 +80,15 @@ public class Evento implements Serializable{
     public void setFechaEvento(LocalDate fechaEvento) {
         this.fechaEvento = fechaEvento;
     }
+
+    public LocalTime getHoraEvento() {
+        return horaEvento;
+    }
+
+    public void setHoraEvento(LocalTime horaEvento) {
+        this.horaEvento = horaEvento;
+    }
+    
 
     public int getDuracionHorasEvento() {
         return duracionHorasEvento;

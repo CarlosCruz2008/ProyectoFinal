@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="530.0" prefWidth="530.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.proyectopoo.PantallaEdicionEventoController">
+<AnchorPane id="AnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="530.0" prefWidth="530.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.proyectopoo.PantallaEdicionEventoController">
    <children>
       <TextField fx:id="txtNombreEvento" layoutX="132.0" layoutY="235.0" prefHeight="25.0" prefWidth="243.0" />
       <TextField fx:id="txtNombreCliente" layoutX="84.0" layoutY="80.0" prefHeight="25.0" prefWidth="292.0" />
@@ -70,7 +70,7 @@
                   <Insets top="10.0" />
                </VBox.margin>
             </Button>
-            <Button fx:id="btnVolver" mnemonicParsing="false" onAction="#cambiarPrincipal" prefHeight="25.0" prefWidth="169.0" text="Volver">
+            <Button fx:id="btnVolver" mnemonicParsing="false" onAction="#cambiarPantallaPrincipal" prefHeight="25.0" prefWidth="169.0" text="Volver">
                <VBox.margin>
                   <Insets top="10.0" />
                </VBox.margin>

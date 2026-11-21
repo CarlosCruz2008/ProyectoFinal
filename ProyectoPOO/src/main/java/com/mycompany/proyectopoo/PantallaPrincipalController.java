@@ -1,6 +1,7 @@
 
 package com.mycompany.proyectopoo;
 
+import Clases.EstadoEvento;
 import Clases.Evento;
 import Clases.NombresArchivos;
 import Clases.TipoEvento;
@@ -22,6 +23,13 @@ import javafx.scene.control.cell.PropertyValueFactory;
 public class PantallaPrincipalController implements Initializable {
     
     public static ObservableList<Evento> eventos;
+    public static Evento eventoSeleccionado;
+    
+    @FXML
+    private Button btnAgregarEvento;
+    
+    @FXML
+    private Button btnverEventoSeleccionado;
     
     @FXML
     private ComboBox<Month> cboMeses;
@@ -43,6 +51,9 @@ public class PantallaPrincipalController implements Initializable {
 
     @FXML
     private TableColumn<Evento, Integer> clmcantidadInvitados;
+    
+    @FXML
+    private TableColumn<EstadoEvento, String> clmEstado;
 
     @FXML
     private Label lblCantidadPrecioseventos;
@@ -66,7 +77,7 @@ public class PantallaPrincipalController implements Initializable {
        }catch(IOException e){
            e.getMessage();
        } catch (ClassNotFoundException ex) {
-           System.getLogger(PrimaryController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+           System.getLogger(PantallaPrincipalController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
        }
         
         tblEventosMostrados.setItems(eventos);
@@ -75,13 +86,20 @@ public class PantallaPrincipalController implements Initializable {
         clmTipoEvento.setCellValueFactory(new PropertyValueFactory<>("tipoEvento"));
         clmLugarEvento.setCellValueFactory(new PropertyValueFactory<>("lugarEvento"));
         clmcantidadInvitados.setCellValueFactory(new PropertyValueFactory<>("cantidadInvitados"));
+        clmEstado.setCellValueFactory(new PropertyValueFactory<>("estadoEvento"));
         clmCostoFinal.setCellValueFactory(new PropertyValueFactory<>("costoTotal"));
         
-        System.out.println(eventos.size());
+        btnverEventoSeleccionado.disableProperty().bind(tblEventosMostrados.getSelectionModel().selectedItemProperty().isNull());
     }    
     
     @FXML
     private void cambiarEdicion() throws IOException {
+        eventoSeleccionado = tblEventosMostrados.getSelectionModel().getSelectedItem();
+        App.setRoot("PantallaEdicionEvento");
+    }
+    
+    @FXML
+    private void AgregarEvento() throws IOException {
         App.setRoot("PantallaEdicionEvento");
     }
 
