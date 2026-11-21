@@ -1,0 +1,81 @@
+
+package com.mycompany.proyectopoo;
+
+import Clases.Evento;
+import Clases.NombresArchivos;
+import Clases.TipoEvento;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.net.URL;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ResourceBundle;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.*;
+import javafx.collections.*;
+import java.time.Month;
+import javafx.scene.control.cell.PropertyValueFactory;
+
+
+public class PantallaPrincipalController implements Initializable {
+    
+    private ObservableList<Evento> eventos;
+    
+    @FXML
+    private ComboBox<Month> cboMeses;
+
+    @FXML
+    private TableColumn<Evento, Double> clmCostoFinal;
+
+    @FXML
+    private TableColumn<Evento, LocalDateTime> clmFechaEvento;
+
+    @FXML
+    private TableColumn<Evento, String> clmLugarEvento;
+
+    @FXML
+    private TableColumn<Evento, String> clmNombreEvento;
+
+    @FXML
+    private TableColumn<Evento, TipoEvento> clmTipoEvento;
+
+    @FXML
+    private TableColumn<Evento, Integer> clmcantidadInvitados;
+
+    @FXML
+    private Label lblCantidadPrecioseventos;
+    
+    @FXML
+    private TableView<Evento> tblEventosMostrados;
+
+
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        cboMeses.setItems(FXCollections.observableArrayList(Month.values()));
+        cboMeses.setValue(LocalDate.now().getMonth());
+        
+        eventos = FXCollections.observableArrayList();
+        
+        //Carga eventos que esten guardados en el archivo Eventos.txt, debe crearse 
+        try(ObjectInputStream flujoEntrada = new ObjectInputStream(new FileInputStream(NombresArchivos.ARCHIVO_EVENTOS.getTexto()))){
+           while(true){
+               eventos.add((Evento)flujoEntrada.readObject());
+           }
+       }catch(IOException e){
+           e.getMessage();
+       } catch (ClassNotFoundException ex) {
+           System.getLogger(PrimaryController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+       }
+        
+        tblEventosMostrados.setItems(eventos);
+        clmNombreEvento.setCellValueFactory(new PropertyValueFactory<>("nombreEvento"));
+        clmFechaEvento.setCellValueFactory(new PropertyValueFactory<>("fechaHoraEvento"));
+        clmTipoEvento.setCellValueFactory(new PropertyValueFactory<>("tipoEvento"));
+        clmLugarEvento.setCellValueFactory(new PropertyValueFactory<>("lugarEvento"));
+        clmcantidadInvitados.setCellValueFactory(new PropertyValueFactory<>("cantidadInvitados"));
+        clmCostoFinal.setCellValueFactory(new PropertyValueFactory<>("costoTotal"));
+    }    
+
+}

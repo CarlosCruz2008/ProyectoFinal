@@ -1,10 +1,11 @@
 
 package Clases;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
 
-public class Evento {
+public class Evento implements Serializable{
     
     private String nombreEvento;
     private String nombreCliente;
