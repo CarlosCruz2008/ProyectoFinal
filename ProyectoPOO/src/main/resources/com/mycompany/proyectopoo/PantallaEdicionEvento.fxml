@@ -45,27 +45,27 @@
       <Label layoutX="25.0" layoutY="424.0" text="Cantidad Invitados" />
       <VBox layoutX="405.0" layoutY="29.0" prefHeight="200.0" prefWidth="100.0">
          <children>
-            <Button fx:id="btnCotizar" mnemonicParsing="false" onAction="#Guardar" prefHeight="25.0" prefWidth="127.0" text="Guardar">
+            <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#Guardar" prefHeight="25.0" prefWidth="127.0" text="Guardar">
                <VBox.margin>
                   <Insets top="10.0" />
                </VBox.margin>
             </Button>
-            <Button fx:id="btnConfirmar" mnemonicParsing="false" onAction="#editar" prefHeight="25.0" prefWidth="115.0" text="Editar">
+            <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#editar" prefHeight="25.0" prefWidth="115.0" text="Editar">
                <VBox.margin>
                   <Insets top="10.0" />
                </VBox.margin>
             </Button>
-            <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#confirmar" prefHeight="25.0" prefWidth="127.0" text="Confirmar">
+            <Button fx:id="btnConfirmar" mnemonicParsing="false" onAction="#confirmar" prefHeight="25.0" prefWidth="127.0" text="Confirmar">
                <VBox.margin>
                   <Insets top="10.0" />
                </VBox.margin>
             </Button>
-            <Button mnemonicParsing="false" onAction="#cotizar" prefHeight="25.0" prefWidth="125.0" text="Cotizar">
+            <Button fx:id="btnCotizar" mnemonicParsing="false" onAction="#cotizar" prefHeight="25.0" prefWidth="125.0" text="Cotizar">
                <VBox.margin>
                   <Insets top="10.0" />
                </VBox.margin>
             </Button>
-            <Button mnemonicParsing="false" onAction="#cancelar" prefHeight="25.0" prefWidth="114.0" text="Cancelar">
+            <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#cancelar" prefHeight="25.0" prefWidth="114.0" text="Cancelar">
                <VBox.margin>
                   <Insets top="10.0" />
                </VBox.margin>

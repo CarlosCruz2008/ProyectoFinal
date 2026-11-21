@@ -5,7 +5,7 @@ package Clases;
 public enum TipoEvento {
     BODA("Boda"),
     CUMPLEANOS("Cumpleaños"),
-    QUINCEANOS("15 años"),
+    QUINCEANOS("Quince años"),
     CORPORATIVO("Evento Corporativo"),
     GRADUACION("Graduación");
 

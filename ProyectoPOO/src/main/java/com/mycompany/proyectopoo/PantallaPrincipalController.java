@@ -30,7 +30,7 @@ public class PantallaPrincipalController implements Initializable {
     private TableColumn<Evento, Double> clmCostoFinal;
 
     @FXML
-    private TableColumn<Evento, LocalDateTime> clmFechaEvento;
+    private TableColumn<Evento, LocalDate> clmFechaEvento;
 
     @FXML
     private TableColumn<Evento, String> clmLugarEvento;
@@ -70,7 +70,7 @@ public class PantallaPrincipalController implements Initializable {
         
         tblEventosMostrados.setItems(eventos);
         clmNombreEvento.setCellValueFactory(new PropertyValueFactory<>("nombreEvento"));
-        clmFechaEvento.setCellValueFactory(new PropertyValueFactory<>("fechaHoraEvento"));
+        clmFechaEvento.setCellValueFactory(new PropertyValueFactory<>("fechaEvento"));
         clmTipoEvento.setCellValueFactory(new PropertyValueFactory<>("tipoEvento"));
         clmLugarEvento.setCellValueFactory(new PropertyValueFactory<>("lugarEvento"));
         clmcantidadInvitados.setCellValueFactory(new PropertyValueFactory<>("cantidadInvitados"));

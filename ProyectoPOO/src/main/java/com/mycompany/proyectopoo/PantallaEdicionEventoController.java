@@ -1,9 +1,15 @@
 
 package com.mycompany.proyectopoo;
 import Clases.*;
+import static Clases.NombresArchivos.*;
 import static com.mycompany.proyectopoo.PantallaPrincipalController.eventos;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
@@ -11,6 +17,8 @@ import javafx.scene.control.*;
 
 public class PantallaEdicionEventoController implements Initializable {
 
+   private  ObservableList<TipoEvento> tiposEventos;
+    
     @FXML
     private Button btnCancelar;
 
@@ -27,16 +35,16 @@ public class PantallaEdicionEventoController implements Initializable {
     private DatePicker dpFecha;
 
     @FXML
-    private Spinner<?> spCantidadInvitados;
+    private Spinner<Integer> spCantidadInvitados;
 
     @FXML
-    private Spinner<?> spDuracionHoras;
+    private Spinner<Integer> spDuracionHoras;
 
     @FXML
-    private Spinner<?> spHora;
+    private Spinner<Integer> spHora;
 
     @FXML
-    private Spinner<?> spMinuto;
+    private Spinner<Integer> spMinuto;
 
     @FXML
     private TextField txtContactoCliente;
@@ -52,7 +60,14 @@ public class PantallaEdicionEventoController implements Initializable {
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        tiposEventos =  FXCollections.observableArrayList(TipoEvento.values());
+        cboTipoEvento.setItems(tiposEventos);
         
+               spCantidadInvitados.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 500, 0));
+               spDuracionHoras.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 24, 0));
+               spHora.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 24, 0));
+               spMinuto.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 59, 0));
+               
     }    
     
     
@@ -67,6 +82,8 @@ public class PantallaEdicionEventoController implements Initializable {
             txtLugarEvento.getText(),
             Integer.parseInt(spCantidadInvitados.getValue().toString())
             ));
+    
+        guardarArchivo();
     }
     
     @FXML
@@ -89,4 +106,13 @@ public class PantallaEdicionEventoController implements Initializable {
         
     }
     
+    public void guardarArchivo(){
+       try(ObjectOutputStream flujoSalida = new ObjectOutputStream(new FileOutputStream(ARCHIVO_EVENTOS.getTexto()))){
+           for(int i = 0; i<eventos.size();i++){
+               flujoSalida.writeObject(eventos.get(i));
+           }
+       }catch(IOException e){
+           e.getMessage();
+       }
+   }
 }

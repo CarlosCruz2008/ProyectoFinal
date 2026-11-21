@@ -26,7 +26,8 @@ public class Evento implements Serializable{
             LocalDate fechaEvento, int duracionHorasEvento, 
             String lugarEvento, int cantidadInvitados) {
         
-        serviciosEvento = new ArrayList<>();
+        this.estadoEvento = EstadoEvento.PENDIENTE;
+        this.serviciosEvento = new ArrayList<>();
         this.nombreEvento = nombreEvento;
         this.nombreCliente = nombreCliente;
         this.contactoCliente = contactoCliente;
