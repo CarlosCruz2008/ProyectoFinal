@@ -136,6 +136,7 @@ public class PantallaEdicionEventoController implements Initializable {
             ev.setDuracionHorasEvento(spDuracionHoras.getValue());
             ev.setLugarEvento(txtLugarEvento.getText());
             ev.setCantidadInvitados(spCantidadInvitados.getValue());
+            ev.setEstadoEvento(EstadoEvento.COTIZADO);
         }
 
         guardarArchivo();
