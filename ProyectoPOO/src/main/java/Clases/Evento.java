@@ -38,9 +38,8 @@ public class Evento implements Serializable{
         this.fechaEvento = fechaEvento;
         this.horaEvento = LocalTime.of(hora,minuto);
         this.lugarEvento = lugarEvento;
-        
-        setDuracionHorasEvento(duracionHorasEvento);
-        setCantidadInvitados(cantidadInvitados);
+        this.duracionHorasEvento = duracionHorasEvento;
+        this.cantidadInvitados = cantidadInvitados;
     }
 
     public int getIndice() {
@@ -105,9 +104,7 @@ public class Evento implements Serializable{
     }
 
     public void setDuracionHorasEvento(int duracionHorasEvento) {
-        if(duracionHorasEvento>0){
         this.duracionHorasEvento = duracionHorasEvento;
-        }
     }
 
     public String getLugarEvento() {
@@ -123,9 +120,8 @@ public class Evento implements Serializable{
     }
 
     public void setCantidadInvitados(int cantidadInvitados) {
-        if(cantidadInvitados>0){
         this.cantidadInvitados = cantidadInvitados;
-        }
+        
     }
 
     public EstadoEvento getEstadoEvento() {
@@ -143,7 +139,6 @@ public class Evento implements Serializable{
     public void setServiciosEvento(ArrayList<ServicioProveedor> serviciosEvento) {
         this.serviciosEvento = serviciosEvento;
     }
-    
     
     public void agregarSerivicio(ServicioProveedor servicio){
         serviciosEvento.add(servicio);

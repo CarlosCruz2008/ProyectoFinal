@@ -3,10 +3,12 @@ package com.mycompany.proyectopoo;
 import Clases.*;
 import static Clases.NombresArchivos.*;
 import static com.mycompany.proyectopoo.PantallaPrincipalController.eventos;
+import static com.mycompany.proyectopoo.PantallaPrincipalController.servicios;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.net.URL;
+import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
@@ -14,15 +16,15 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 
 public class PantallaEdicionEventoController implements Initializable {
 
-    private  ObservableList<TipoEvento> tiposEventos;
+    private ObservableList<TipoEvento> tiposEventos;
     int indiceEvento;
     
-    @FXML
-    private Button btnGuardar;
     
     @FXML
     private Button btnEditar;
@@ -66,6 +68,27 @@ public class PantallaEdicionEventoController implements Initializable {
     @FXML
     private TextField txtNombreEvento;
     
+    @FXML
+    private TableView<ServicioProveedor> tblServicios;
+    
+    @FXML
+    private TableColumn<ServicioProveedor, Double> clmCostoUnitario;
+
+    @FXML
+    private TableColumn<ServicioProveedor, String> clmNombreServicio;
+
+    @FXML
+    private TableColumn<ServicioProveedor, UnidadCobro> clmUnidadCobro;
+    
+    @FXML
+    private Button btnAgregarServicio;
+    
+    @FXML
+    private Button btnQuitarServicio;
+    
+    
+    
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         
@@ -76,6 +99,31 @@ public class PantallaEdicionEventoController implements Initializable {
         spDuracionHoras.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 24, 1));
         spHora.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 23, 0));
         spMinuto.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 59, 0));
+        
+        //Carga de la lista de servicios para el evento
+        tblServicios.setItems(servicios);
+        clmCostoUnitario.setCellValueFactory(new PropertyValueFactory<>("costoUnitario"));
+        clmNombreServicio.setCellValueFactory(new PropertyValueFactory<>("descripcion"));
+        clmUnidadCobro.setCellValueFactory(new PropertyValueFactory<>("unidadCobro"));
+        
+        // ambos para evitar fechas pasadas
+        dpFecha.setDayCellFactory(picker -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate fecha, boolean empty) {
+                super.updateItem(fecha, empty);
+                setDisable(empty || fecha.isBefore(LocalDate.now()));
+            }
+        });
+        dpFecha.valueProperty().addListener((obs, anterior, nueva) -> {
+            if (nueva != null && nueva.isBefore(LocalDate.now())) {
+            Alert mensaje =  new Alert(AlertType.INFORMATION);
+            mensaje.setTitle("Fecha no valida");
+            mensaje.setHeaderText("fecha insertada no valida, se formateo a la fecha anterior.");
+            mensaje.initOwner(App.stage);
+            mensaje.show();
+            dpFecha.setValue(anterior);
+            }
+        });
        
         btnEditar.setDisable(true);
         btnCancelar.setDisable(true);
@@ -85,7 +133,6 @@ public class PantallaEdicionEventoController implements Initializable {
         Evento ev = PantallaPrincipalController.eventoSeleccionado;
         if (ev != null) {
             
-        btnCotizar.setDisable(true);
         btnEditar.setDisable(false);
         btnCancelar.setDisable(false);
         btnConfirmar.setDisable(false);
@@ -105,6 +152,9 @@ public class PantallaEdicionEventoController implements Initializable {
         
         //se carga la asignacion de indices
         indiceEvento = eventos.size();
+        
+        btnAgregarServicio.disableProperty().bind(tblServicios.getSelectionModel().selectedItemProperty().isNull());
+        btnQuitarServicio.disableProperty().bind(tblServicios.getSelectionModel().selectedItemProperty().isNull());
         
     }    
     

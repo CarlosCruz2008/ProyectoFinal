@@ -1,10 +1,14 @@
 
 package com.mycompany.proyectopoo;
 
+import Clases.CategoriaServicio;
 import Clases.EstadoEvento;
 import Clases.Evento;
 import Clases.NombresArchivos;
+import Clases.Proveedor;
+import Clases.ServicioProveedor;
 import Clases.TipoEvento;
+import Clases.UnidadCobro;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -23,6 +27,8 @@ import javafx.scene.control.cell.PropertyValueFactory;
 public class PantallaPrincipalController implements Initializable {
     
     public static ObservableList<Evento> eventos;
+    public static ObservableList<Proveedor> proveedores;
+    public static ObservableList<ServicioProveedor> servicios;
     public static Evento eventoSeleccionado;
     
     @FXML
@@ -60,25 +66,48 @@ public class PantallaPrincipalController implements Initializable {
     
     @FXML
     private TableView<Evento> tblEventosMostrados;
+    
 
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         eventos = FXCollections.observableArrayList();
+        proveedores = FXCollections.observableArrayList();
+        servicios = FXCollections.observableArrayList();
         cboMeses.setItems(FXCollections.observableArrayList(Month.values()));
         cboMeses.setValue(LocalDate.now().getMonth());
         
         
-
+        //carga de los archivos servicio, eventos y proveedores
+        try(ObjectInputStream flujoEntrada = new ObjectInputStream(new FileInputStream(NombresArchivos.ARCHIVO_PROVEEDORES.getTexto()))){
+           while(true){
+               proveedores.add((Proveedor)flujoEntrada.readObject());
+           }
+        }catch(IOException e){
+            e.getMessage();
+        } catch (ClassNotFoundException ex) {
+            System.getLogger(PantallaPrincipalController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+        
+        try(ObjectInputStream flujoEntrada = new ObjectInputStream(new FileInputStream(NombresArchivos.ARCHIVO_SERVICIOS.getTexto()))){
+           while(true){
+               servicios.add((ServicioProveedor)flujoEntrada.readObject());
+           }
+        }catch(IOException e){
+            e.getMessage();
+        } catch (ClassNotFoundException ex) {
+            System.getLogger(PantallaPrincipalController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+        
         try(ObjectInputStream flujoEntrada = new ObjectInputStream(new FileInputStream(NombresArchivos.ARCHIVO_EVENTOS.getTexto()))){
            while(true){
                eventos.add((Evento)flujoEntrada.readObject());
            }
-       }catch(IOException e){
-           e.getMessage();
-       } catch (ClassNotFoundException ex) {
-           System.getLogger(PantallaPrincipalController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-       }
+        }catch(IOException e){
+            e.getMessage();
+        } catch (ClassNotFoundException ex) {
+            System.getLogger(PantallaPrincipalController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
         
         tblEventosMostrados.setItems(eventos);
         clmNombreEvento.setCellValueFactory(new PropertyValueFactory<>("nombreEvento"));
@@ -90,6 +119,9 @@ public class PantallaPrincipalController implements Initializable {
         clmCostoFinal.setCellValueFactory(new PropertyValueFactory<>("costoTotal"));
         
         btnverEventoSeleccionado.disableProperty().bind(tblEventosMostrados.getSelectionModel().selectedItemProperty().isNull());
+        
+        //solo prueba para verificar si carga bien
+        servicios.add(new ServicioProveedor("comida",CategoriaServicio.ALIMENTACION,10,UnidadCobro.POR_EVENTO));
     }    
     
     @FXML

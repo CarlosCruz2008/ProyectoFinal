@@ -12,7 +12,7 @@ import java.io.IOException;
 public class App extends Application {
 
     private static Scene scene;
-    private static Stage stage;
+    public static Stage stage;
 
     @Override
     public void start(Stage primaryStage) throws IOException {
