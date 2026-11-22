@@ -7,6 +7,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.net.URL;
+import java.time.LocalTime;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -17,7 +18,8 @@ import javafx.scene.control.*;
 
 public class PantallaEdicionEventoController implements Initializable {
 
-   private  ObservableList<TipoEvento> tiposEventos;
+    private  ObservableList<TipoEvento> tiposEventos;
+    int indiceEvento;
     
     @FXML
     private Button btnGuardar;
@@ -67,69 +69,107 @@ public class PantallaEdicionEventoController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         
+        //Carga los elementos de seleccion, tipoEvento etc.
         tiposEventos =  FXCollections.observableArrayList(TipoEvento.values());
         cboTipoEvento.setItems(tiposEventos);
-        spCantidadInvitados.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 500, 0));
-        spDuracionHoras.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 24, 0));
+        spCantidadInvitados.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 500, 1));
+        spDuracionHoras.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 24, 1));
         spHora.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 23, 0));
         spMinuto.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 59, 0));
-        
+       
         btnEditar.setDisable(true);
+        btnCancelar.setDisable(true);
+        btnConfirmar.setDisable(true);
         
+        //Si un evento es selccionado se cargara en el formulario
         Evento ev = PantallaPrincipalController.eventoSeleccionado;
         if (ev != null) {
-        btnGuardar.setDisable(true);
+            
+        btnCotizar.setDisable(true);
         btnEditar.setDisable(false);
+        btnCancelar.setDisable(false);
+        btnConfirmar.setDisable(false);
+        desactivarBotones();
+        
         txtNombreEvento.setText(ev.getNombreEvento());
         txtNombreCliente.setText(ev.getNombreCliente());
         txtContactoCliente.setText(ev.getContactoCliente());
         txtLugarEvento.setText(ev.getLugarEvento());
         cboTipoEvento.setValue(ev.getTipoEvento());
         dpFecha.setValue(ev.getFechaEvento());
+        spHora.getValueFactory().setValue(ev.getHoraEvento().getHour());
+        spMinuto.getValueFactory().setValue(ev.getHoraEvento().getMinute());
         spDuracionHoras.getValueFactory().setValue(ev.getDuracionHorasEvento());
         spCantidadInvitados.getValueFactory().setValue(ev.getCantidadInvitados());
         }
+        
+        //se carga la asignacion de indices
+        indiceEvento = eventos.size();
+        
     }    
     
-    
     @FXML
-    public void Guardar(){
-    eventos.add(new Evento(txtNombreEvento.getText(),
-            txtNombreCliente.getText(),
-            txtContactoCliente.getText(),
-            cboTipoEvento.getSelectionModel().getSelectedItem(),
-            dpFecha.getValue(),
-            Integer.parseInt(spHora.getValue().toString()),
-            Integer.parseInt(spMinuto.getValue().toString()),
-            Integer.parseInt(spDuracionHoras.getValue().toString()),
-            txtLugarEvento.getText(),
-            Integer.parseInt(spCantidadInvitados.getValue().toString())
-            ));
-    
+    public void cotizar(){
+        Evento ev = PantallaPrincipalController.eventoSeleccionado;
+
+        if (ev == null) {
+            eventos.add(new Evento(
+                    indiceEvento++,
+                    txtNombreEvento.getText(),
+                    txtNombreCliente.getText(),
+                    txtContactoCliente.getText(),
+                    cboTipoEvento.getValue(),
+                    dpFecha.getValue(),
+                    spHora.getValueFactory().getValue(),
+                    spMinuto.getValueFactory().getValue(),
+                    spDuracionHoras.getValue(),
+                    txtLugarEvento.getText(),
+                    spCantidadInvitados.getValue()));
+        } else {
+            ev.setNombreEvento(txtNombreEvento.getText());
+            ev.setNombreCliente(txtNombreCliente.getText());
+            ev.setContactoCliente(txtContactoCliente.getText());
+            ev.setTipoEvento(cboTipoEvento.getValue());
+            ev.setFechaEvento(dpFecha.getValue());
+            ev.setHoraEvento(LocalTime.of(spHora.getValueFactory().getValue(),
+                    spMinuto.getValueFactory().getValue()));
+            ev.setDuracionHorasEvento(spDuracionHoras.getValue());
+            ev.setLugarEvento(txtLugarEvento.getText());
+            ev.setCantidadInvitados(spCantidadInvitados.getValue());
+        }
+
         guardarArchivo();
-        limpiar();
-        btnGuardar.setDisable(true);
+        PantallaPrincipalController.eventoSeleccionado = null;
+
+            btnCotizar.setDisable(true);
     }
     
     @FXML
     public void editar(){
-        btnGuardar.setDisable(false);
-        btnEditar.setDisable(true);
+        activarBotones();
+        btnCotizar.setDisable(false);
     }
     
     @FXML 
     public void confirmar(){
-       
-    }
-    
-    @FXML
-    public void cotizar(){
-        
+        Evento ev = PantallaPrincipalController.eventoSeleccionado;
+        ev.setEstadoEvento(EstadoEvento.CONFIRMADO);
+        PantallaPrincipalController.eventoSeleccionado = null;
+        guardarArchivo();
     }
     
     @FXML
     public void cancelar(){
-        
+        Evento ev = PantallaPrincipalController.eventoSeleccionado;
+        ev.setEstadoEvento(EstadoEvento.CANCELADO);
+        PantallaPrincipalController.eventoSeleccionado = null;
+        guardarArchivo();
+    }
+    
+    @FXML
+    private void cambiarPantallaPrincipal() throws IOException {
+        PantallaPrincipalController.eventoSeleccionado = null;
+        App.setRoot("PantallaPrincipal");
     }
     
     public void guardarArchivo(){
@@ -142,28 +182,44 @@ public class PantallaEdicionEventoController implements Initializable {
        }
     }
     
-    
-    
-    
-    
-    
-    @FXML
-    private void cambiarPantallaPrincipal() throws IOException {
-        App.setRoot("PantallaPrincipal");
-    }
-    
-    @FXML
     public void limpiar(){
-
          txtContactoCliente.setText(null); 
          txtLugarEvento.setText(null);
          txtNombreCliente.setText(null);
          txtNombreEvento.setText(null); 
          dpFecha.setValue(null);
          cboTipoEvento.getSelectionModel().select(null);
-         spCantidadInvitados.setValueFactory(null);
-         spHora.setValueFactory(null);
-         spMinuto.setValueFactory(null);
-         spDuracionHoras.setValueFactory(null);
+         spCantidadInvitados.getValueFactory().setValue(1);
+         spHora.getValueFactory().setValue(0);
+         spMinuto.getValueFactory().setValue(0);
+         spDuracionHoras.getValueFactory().setValue(1);
+    }
+    
+    private void desactivarBotones(){
+        txtNombreEvento.setEditable(false);
+        txtNombreCliente.setEditable(false);
+        txtContactoCliente.setEditable(false);
+        txtLugarEvento.setEditable(false);
+        
+        cboTipoEvento.setMouseTransparent(true); 
+        dpFecha.setMouseTransparent(true); 
+        spHora.setMouseTransparent(true); 
+        spMinuto.setMouseTransparent(true); 
+        spDuracionHoras.setMouseTransparent(true); 
+        spCantidadInvitados.setMouseTransparent(true); 
+    }
+    
+    private void activarBotones(){
+        txtNombreEvento.setEditable(true);
+        txtNombreCliente.setEditable(true);
+        txtContactoCliente.setEditable(true);
+        txtLugarEvento.setEditable(true);
+        
+        cboTipoEvento.setMouseTransparent(false); 
+        dpFecha.setMouseTransparent(false); 
+        spHora.setMouseTransparent(false); 
+        spMinuto.setMouseTransparent(false); 
+        spDuracionHoras.setMouseTransparent(false); 
+        spCantidadInvitados.setMouseTransparent(false); 
     }
 }
