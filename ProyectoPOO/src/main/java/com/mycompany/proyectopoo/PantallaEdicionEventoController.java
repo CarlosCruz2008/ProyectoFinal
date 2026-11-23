@@ -188,7 +188,8 @@ public class PantallaEdicionEventoController implements Initializable {
                 || txtContactoCliente.getText().isBlank()
                 || txtLugarEvento.getText().isBlank()
                 || cboTipoEvento.getValue() == null
-                || dpFecha.getValue() == null) {
+                || dpFecha.getValue() == null
+                ||  serviciosEvento.size()==0) {
             
             Alert alerta = new Alert(AlertType.WARNING);
             alerta.setTitle("Datos incompletos");
@@ -197,7 +198,7 @@ public class PantallaEdicionEventoController implements Initializable {
             alerta.initOwner(App.stage);
             alerta.showAndWait();
             return;
-        }
+            }
 
         Evento ev = PantallaPrincipalController.eventoSeleccionado;
 
@@ -234,17 +235,17 @@ public class PantallaEdicionEventoController implements Initializable {
             ev.setCantidadInvitados(spCantidadInvitados.getValue());
         }
 
-    ev.setEstadoEvento(EstadoEvento.COTIZADO);
+        ev.setEstadoEvento(EstadoEvento.COTIZADO);
 
-    guardarArchivo();
+        guardarArchivo();
 
-    PantallaPrincipalController.eventoSeleccionado = ev;
-    desactivarBotones();
-    btnCotizar.setDisable(true);
-    btnEditar.setDisable(false);
-    btnCancelar.setDisable(false);
-    btnConfirmar.setDisable(false);
-}
+        PantallaPrincipalController.eventoSeleccionado = ev;
+        desactivarBotones();
+        btnCotizar.setDisable(true);
+        btnEditar.setDisable(false);
+        btnCancelar.setDisable(false);
+        btnConfirmar.setDisable(false);
+    }
     
     @FXML
     public void editar(){
