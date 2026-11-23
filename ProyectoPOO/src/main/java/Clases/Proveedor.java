@@ -1,21 +1,39 @@
 
 package Clases;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class Proveedor {
+public class Proveedor  implements Serializable{
     private String nombreRazonSocial; 
     private String contacto;  
     private boolean activo; 
     private ArrayList<ServicioProveedor> listaServicios;
+    private int identificador; 
 
-    public Proveedor(String nombreRazonSocial, String contacto, boolean activo, ArrayList<ServicioProveedor> listaServicios) {
+    
+
+    public Proveedor(int identificador, String nombreRazonSocial, String contacto, boolean activo) {
+        this.identificador = identificador;
         this.nombreRazonSocial = nombreRazonSocial;
         this.contacto = contacto;
         this.activo = activo;
-        this.listaServicios = listaServicios;
+        this.listaServicios = new ArrayList<>();
     }
 
+    
+    
+    
+    public void agregarServicio(ServicioProveedor servicio){
+        listaServicios.add(servicio); 
+    }
+    
+    public void eliminarServicio(ServicioProveedor servicio){
+        listaServicios.remove(servicio); 
+    
+    }
+    
+    
     public String getNombreRazonSocial() {
         return nombreRazonSocial;
     }
@@ -48,5 +66,12 @@ public class Proveedor {
         this.listaServicios = listaServicios;
     }
     
+    public int getIdentificador() {
+        return identificador;
+    }
+    
+    public void setIdentificador(int identificador) {
+        this.identificador = identificador;
+    }
     
 }

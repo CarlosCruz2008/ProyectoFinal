@@ -15,7 +15,6 @@ public class ServicioProveedor implements Serializable{
         this.categoria= categoria; 
         this.descripcion= descripcion; 
         this.unidadCobro= unidadCobro;
-        
         setCostoUnitario(costoUnitario);
     }
     
