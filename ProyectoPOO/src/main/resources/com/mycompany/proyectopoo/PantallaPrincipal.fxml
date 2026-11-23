@@ -6,24 +6,31 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="670.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.proyectopoo.PantallaPrincipalController">
+<AnchorPane id="AnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="403.0" prefWidth="772.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.proyectopoo.PantallaPrincipalController">
    <children>
-      <Label layoutX="180.0" layoutY="36.0" prefHeight="17.0" prefWidth="122.0" text="Eventos programados:" />
-      <ComboBox fx:id="cboMeses" layoutX="23.0" layoutY="32.0" prefWidth="150.0" />
+      <Label layoutX="38.0" layoutY="36.0" prefHeight="17.0" prefWidth="184.0" text="Eventos programados en el mes:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font></Label>
+      <ComboBox fx:id="cboMeses" layoutX="228.0" layoutY="32.0" prefWidth="150.0" />
       <Label fx:id="lblCantidadPrecioseventos" layoutX="23.0" layoutY="346.0" prefHeight="17.0" prefWidth="86.0" text="Label" />
-      <TableView fx:id="tblEventosMostrados" layoutX="5.0" layoutY="74.0" prefHeight="253.0" prefWidth="656.0">
+      <TableView fx:id="tblEventosMostrados" layoutX="5.0" layoutY="74.0" prefHeight="253.0" prefWidth="759.0">
         <columns>
-          <TableColumn fx:id="clmNombreEvento" prefWidth="144.0" text="Nombre Evento" />
-          <TableColumn fx:id="clmFechaEvento" prefWidth="82.0" text="Fecha" />
-            <TableColumn fx:id="clmTipoEvento" prefWidth="76.0" text="Tipo" />
-            <TableColumn fx:id="clmLugarEvento" prefWidth="105.0" text="Lugar" />
-            <TableColumn fx:id="clmcantidadInvitados" prefWidth="99.0" text="Cant. Invitados" />
-            <TableColumn fx:id="clmEstado" prefWidth="72.66668701171875" text="Estado" />
-            <TableColumn fx:id="clmCostoFinal" prefWidth="70.6666259765625" text="Costo total" />
+          <TableColumn fx:id="clmNombreEvento" prefWidth="144.0" resizable="false" text="Nombre Evento" />
+          <TableColumn fx:id="clmFechaEvento" prefWidth="76.0" resizable="false" text="Fecha" />
+            <TableColumn fx:id="clmTipoEvento" prefWidth="82.00001525878906" resizable="false" text="Tipo" />
+            <TableColumn fx:id="clmLugarEvento" prefWidth="200.6666259765625" resizable="false" text="Lugar" />
+            <TableColumn fx:id="clmcantidadInvitados" prefWidth="90.00006103515625" resizable="false" text="Cant. Invitados" />
+            <TableColumn fx:id="clmEstado" prefWidth="87.3333740234375" resizable="false" text="Estado" />
+            <TableColumn fx:id="clmCostoFinal" prefWidth="81.33331298828125" resizable="false" text="Costo total" />
         </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
       </TableView>
-      <Button fx:id="btnverEventoSeleccionado" layoutX="578.0" layoutY="23.0" mnemonicParsing="false" onAction="#cambiarEdicion" text="Ver / Edición" />
-      <Button fx:id="btnAgregarEvento" layoutX="459.0" layoutY="23.0" mnemonicParsing="false" onAction="#AgregarEvento" text="Agregar Evento" />
+      <Button fx:id="btnverEventoSeleccionado" layoutX="663.0" layoutY="32.0" mnemonicParsing="false" onAction="#cambiarEdicion" text="Ver / Edición" />
+      <Button fx:id="btnAgregarEvento" layoutX="554.0" layoutY="32.0" mnemonicParsing="false" onAction="#AgregarEvento" text="Agregar Evento" />
    </children>
 </AnchorPane>

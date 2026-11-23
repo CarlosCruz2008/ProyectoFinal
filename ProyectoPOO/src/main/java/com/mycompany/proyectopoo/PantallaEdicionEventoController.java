@@ -3,24 +3,29 @@ package com.mycompany.proyectopoo;
 import Clases.*;
 import static Clases.NombresArchivos.*;
 import static com.mycompany.proyectopoo.PantallaPrincipalController.eventos;
+import static com.mycompany.proyectopoo.PantallaPrincipalController.servicios;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 
 public class PantallaEdicionEventoController implements Initializable {
 
-   private  ObservableList<TipoEvento> tiposEventos;
+    private ObservableList<TipoEvento> tiposEventos;
+    private ObservableList<ServicioProveedor> serviciosEvento;
+    int indiceEvento;
     
-    @FXML
-    private Button btnGuardar;
     
     @FXML
     private Button btnEditar;
@@ -64,73 +69,240 @@ public class PantallaEdicionEventoController implements Initializable {
     @FXML
     private TextField txtNombreEvento;
     
+    @FXML
+    private TableView<ServicioProveedor> tblServicios;
+    
+    @FXML
+    private TableColumn<ServicioProveedor, Double> clmCostoUnitario;
+
+    @FXML
+    private TableColumn<ServicioProveedor, String> clmNombreServicio;
+
+    @FXML
+    private TableColumn<ServicioProveedor, UnidadCobro> clmUnidadCobro;
+    
+    @FXML
+    private Button btnAgregarServicio;
+    
+    @FXML
+    private Button btnQuitarServicio;
+    
+    @FXML
+    private Label lblCostoServicioSeleccionado;
+    
+    @FXML
+    private ListView<ServicioProveedor> listServiciosContratados;
+    
+    @FXML
+    private Label lblCostoAcumulado;
+  
+    
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         
+        //Carga los elementos de seleccion, tipoEvento etc.
         tiposEventos =  FXCollections.observableArrayList(TipoEvento.values());
         cboTipoEvento.setItems(tiposEventos);
-        spCantidadInvitados.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 500, 0));
-        spDuracionHoras.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 24, 0));
+        spCantidadInvitados.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 500, 1));
+        spDuracionHoras.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 24, 1));
         spHora.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 23, 0));
         spMinuto.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 59, 0));
         
-        btnEditar.setDisable(true);
+        //Carga de la lista de servicios para el evento
+        tblServicios.setItems(servicios);
+        clmCostoUnitario.setCellValueFactory(new PropertyValueFactory<>("costoUnitario"));
+        clmNombreServicio.setCellValueFactory(new PropertyValueFactory<>("descripcion"));
+        clmUnidadCobro.setCellValueFactory(new PropertyValueFactory<>("unidadCobro"));
         
+        // ambos para evitar fechas pasadas
+        dpFecha.setDayCellFactory(picker -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate fecha, boolean empty) {
+                super.updateItem(fecha, empty);
+                setDisable(empty || fecha.isBefore(LocalDate.now()));
+            }
+        });
+        dpFecha.valueProperty().addListener((obs, anterior, nueva) -> {
+            if (nueva != null && nueva.isBefore(LocalDate.now())) {
+            Alert mensaje =  new Alert(AlertType.INFORMATION);
+            mensaje.setTitle("Fecha no valida");
+            mensaje.setHeaderText("fecha insertada no valida, se formateo a la fecha anterior.");
+            mensaje.initOwner(App.stage);
+            mensaje.show();
+            dpFecha.setValue(anterior);
+            }
+        });
+       
+        btnEditar.setDisable(true);
+        btnCancelar.setDisable(true);
+        btnConfirmar.setDisable(true);
+        
+        //Si un evento es selccionado se cargara en el formulario
         Evento ev = PantallaPrincipalController.eventoSeleccionado;
         if (ev != null) {
-        btnGuardar.setDisable(true);
+            
         btnEditar.setDisable(false);
+        btnCancelar.setDisable(false);
+        btnConfirmar.setDisable(false);
+        desactivarBotones();
+        
         txtNombreEvento.setText(ev.getNombreEvento());
         txtNombreCliente.setText(ev.getNombreCliente());
         txtContactoCliente.setText(ev.getContactoCliente());
         txtLugarEvento.setText(ev.getLugarEvento());
         cboTipoEvento.setValue(ev.getTipoEvento());
         dpFecha.setValue(ev.getFechaEvento());
+        spHora.getValueFactory().setValue(ev.getHoraEvento().getHour());
+        spMinuto.getValueFactory().setValue(ev.getHoraEvento().getMinute());
         spDuracionHoras.getValueFactory().setValue(ev.getDuracionHorasEvento());
         spCantidadInvitados.getValueFactory().setValue(ev.getCantidadInvitados());
         }
+        
+        //se carga la asignacion de indices
+        indiceEvento = eventos.size();
+        
+        btnAgregarServicio.disableProperty().bind(tblServicios.getSelectionModel().selectedItemProperty().isNull());
+        btnQuitarServicio.disableProperty().bind(listServiciosContratados.getSelectionModel().selectedItemProperty().isNull());
+        
+        serviciosEvento = FXCollections.observableArrayList();
+        if (ev != null) {
+            serviciosEvento.addAll(ev.getServiciosEvento());
+        }
+        listServiciosContratados.setItems(serviciosEvento);
+        
+        tblServicios.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) -> {
+        if (seleccionado != null) {
+            calcularCostoServicioSeleccionado();
+        }
+        });
+        
+        
     }    
-    
-    
-    @FXML
-    public void Guardar(){
-    eventos.add(new Evento(txtNombreEvento.getText(),
-            txtNombreCliente.getText(),
-            txtContactoCliente.getText(),
-            cboTipoEvento.getSelectionModel().getSelectedItem(),
-            dpFecha.getValue(),
-            Integer.parseInt(spHora.getValue().toString()),
-            Integer.parseInt(spMinuto.getValue().toString()),
-            Integer.parseInt(spDuracionHoras.getValue().toString()),
-            txtLugarEvento.getText(),
-            Integer.parseInt(spCantidadInvitados.getValue().toString())
-            ));
-    
-        guardarArchivo();
-        limpiar();
-        btnGuardar.setDisable(true);
-    }
-    
-    @FXML
-    public void editar(){
-        btnGuardar.setDisable(false);
-        btnEditar.setDisable(true);
-    }
-    
-    @FXML 
-    public void confirmar(){
-       
-    }
     
     @FXML
     public void cotizar(){
         
+        if (txtNombreEvento.getText().isBlank()
+                || txtNombreCliente.getText().isBlank()
+                || txtContactoCliente.getText().isBlank()
+                || txtLugarEvento.getText().isBlank()
+                || cboTipoEvento.getValue() == null
+                || dpFecha.getValue() == null
+                ||  serviciosEvento.size()==0) {
+            
+            Alert alerta = new Alert(AlertType.WARNING);
+            alerta.setTitle("Datos incompletos");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Completa todos los campos antes de cotizar.");
+            alerta.initOwner(App.stage);
+            alerta.showAndWait();
+            return;
+            }
+
+        Evento ev = PantallaPrincipalController.eventoSeleccionado;
+
+        if (ev == null) {
+            //si no selecciono ningun evento crea uno nuevo
+            ev = new Evento(
+                    indiceEvento++,
+                    txtNombreEvento.getText(),
+                    txtNombreCliente.getText(),
+                    txtContactoCliente.getText(),
+                    cboTipoEvento.getValue(),
+                    dpFecha.getValue(),
+                    spHora.getValueFactory().getValue(),
+                    spMinuto.getValueFactory().getValue(),
+                    spDuracionHoras.getValue(),
+                    txtLugarEvento.getText(),
+                    spCantidadInvitados.getValue());
+
+            for (ServicioProveedor s : serviciosEvento) {
+                ev.agregarServicio(s);
+            }
+            eventos.add(ev);
+        } else {
+            // evento seleccionado
+            ev.setNombreEvento(txtNombreEvento.getText());
+            ev.setNombreCliente(txtNombreCliente.getText());
+            ev.setContactoCliente(txtContactoCliente.getText());
+            ev.setTipoEvento(cboTipoEvento.getValue());
+            ev.setFechaEvento(dpFecha.getValue());
+            ev.setHoraEvento(LocalTime.of(spHora.getValueFactory().getValue(),
+                    spMinuto.getValueFactory().getValue()));
+            ev.setDuracionHorasEvento(spDuracionHoras.getValue());
+            ev.setLugarEvento(txtLugarEvento.getText());
+            ev.setCantidadInvitados(spCantidadInvitados.getValue());
+        }
+
+        ev.setEstadoEvento(EstadoEvento.COTIZADO);
+
+        guardarArchivo();
+
+        PantallaPrincipalController.eventoSeleccionado = ev;
+        desactivarBotones();
+        btnCotizar.setDisable(true);
+        btnEditar.setDisable(false);
+        btnCancelar.setDisable(false);
+        btnConfirmar.setDisable(false);
+    }
+    
+    @FXML
+    public void editar(){
+        activarBotones();
+        btnCotizar.setDisable(false);
+    }
+    
+    @FXML 
+    public void confirmar(){
+        Evento ev = PantallaPrincipalController.eventoSeleccionado;
+        ev.setEstadoEvento(EstadoEvento.CONFIRMADO);
+        PantallaPrincipalController.eventoSeleccionado = null;
+        guardarArchivo();
     }
     
     @FXML
     public void cancelar(){
-        
+        Evento ev = PantallaPrincipalController.eventoSeleccionado;
+        ev.setEstadoEvento(EstadoEvento.CANCELADO);
+        PantallaPrincipalController.eventoSeleccionado = null;
+        guardarArchivo();
     }
+
+    @FXML
+    private void AgregarServicio() {
+        ServicioProveedor servicio = tblServicios.getSelectionModel().getSelectedItem();
+        if (servicio == null) return;
+
+        serviciosEvento.add(servicio);
+
+        Evento ev = PantallaPrincipalController.eventoSeleccionado;
+        if (ev != null) {
+            ev.agregarServicio(servicio);
+            guardarArchivo();
+        }
+    }
+
+    @FXML
+    private void QuitarServicio() {
+        ServicioProveedor servicio = listServiciosContratados.getSelectionModel().getSelectedItem();
+        if (servicio == null) return;
+
+        serviciosEvento.remove(servicio);
+
+        Evento ev = PantallaPrincipalController.eventoSeleccionado;
+        if (ev != null) {
+            ev.getServiciosEvento().remove(servicio);
+            guardarArchivo();
+        }
+    }
+    
+    @FXML
+    private void cambiarPantallaPrincipal() throws IOException {
+        PantallaPrincipalController.eventoSeleccionado = null;
+        App.setRoot("PantallaPrincipal");
+    }
+    
     
     public void guardarArchivo(){
        try(ObjectOutputStream flujoSalida = new ObjectOutputStream(new FileOutputStream(ARCHIVO_EVENTOS.getTexto()))){
@@ -142,28 +314,70 @@ public class PantallaEdicionEventoController implements Initializable {
        }
     }
     
-    
-    
-    
-    
-    
-    @FXML
-    private void cambiarPantallaPrincipal() throws IOException {
-        App.setRoot("PantallaPrincipal");
-    }
-    
-    @FXML
     public void limpiar(){
-
          txtContactoCliente.setText(null); 
          txtLugarEvento.setText(null);
          txtNombreCliente.setText(null);
          txtNombreEvento.setText(null); 
          dpFecha.setValue(null);
          cboTipoEvento.getSelectionModel().select(null);
-         spCantidadInvitados.setValueFactory(null);
-         spHora.setValueFactory(null);
-         spMinuto.setValueFactory(null);
-         spDuracionHoras.setValueFactory(null);
+         spCantidadInvitados.getValueFactory().setValue(1);
+         spHora.getValueFactory().setValue(0);
+         spMinuto.getValueFactory().setValue(0);
+         spDuracionHoras.getValueFactory().setValue(1);
     }
+
+    private void desactivarBotones(){
+        txtNombreEvento.setEditable(false);
+        txtNombreCliente.setEditable(false);
+        txtContactoCliente.setEditable(false);
+        txtLugarEvento.setEditable(false);
+        
+        cboTipoEvento.setMouseTransparent(true); 
+        dpFecha.setMouseTransparent(true); 
+        spHora.setMouseTransparent(true); 
+        spMinuto.setMouseTransparent(true); 
+        spDuracionHoras.setMouseTransparent(true); 
+        spCantidadInvitados.setMouseTransparent(true); 
+    }
+    
+    private void activarBotones(){
+        txtNombreEvento.setEditable(true);
+        txtNombreCliente.setEditable(true);
+        txtContactoCliente.setEditable(true);
+        txtLugarEvento.setEditable(true);
+        
+        cboTipoEvento.setMouseTransparent(false); 
+        dpFecha.setMouseTransparent(false); 
+        spHora.setMouseTransparent(false); 
+        spMinuto.setMouseTransparent(false); 
+        spDuracionHoras.setMouseTransparent(false); 
+        spCantidadInvitados.setMouseTransparent(false); 
+    }
+    
+    private Evento eventoActual(){
+        Evento eventoActual = new Evento(
+                    1,
+                    txtNombreEvento.getText(),
+                    txtNombreCliente.getText(),
+                    txtContactoCliente.getText(),
+                    cboTipoEvento.getValue(),
+                    dpFecha.getValue(),
+                    spHora.getValueFactory().getValue(),
+                    spMinuto.getValueFactory().getValue(),
+                    spDuracionHoras.getValue(),
+                    txtLugarEvento.getText(),
+                    spCantidadInvitados.getValue());
+        
+        return eventoActual;
+    }
+    
+    private void calcularCostoServicioSeleccionado(){
+        ServicioProveedor servicioActual = tblServicios.getSelectionModel().getSelectedItem();
+         Double costo = servicioActual.calcularCobro(eventoActual());
+         
+         lblCostoServicioSeleccionado.setText(costo.toString());
+    }
+    
+
 }

@@ -9,6 +9,7 @@ import java.util.ArrayList;
 
 public class Evento implements Serializable{
     
+    private int indice;
     private String nombreEvento;
     private String nombreCliente;
     private String contactoCliente;
@@ -22,11 +23,12 @@ public class Evento implements Serializable{
     
     private ArrayList<ServicioProveedor> serviciosEvento;
 
-    public Evento(String nombreEvento, String nombreCliente, 
+    public Evento(int indice,String nombreEvento, String nombreCliente, 
             String contactoCliente, TipoEvento tipoEvento, 
             LocalDate fechaEvento,int hora,int minuto, int duracionHorasEvento, 
             String lugarEvento, int cantidadInvitados) {
         
+        this.indice = indice;
         this.estadoEvento = EstadoEvento.COTIZADO;
         this.serviciosEvento = new ArrayList<>();
         this.nombreEvento = nombreEvento;
@@ -36,9 +38,16 @@ public class Evento implements Serializable{
         this.fechaEvento = fechaEvento;
         this.horaEvento = LocalTime.of(hora,minuto);
         this.lugarEvento = lugarEvento;
-        
-        setDuracionHorasEvento(duracionHorasEvento);
-        setCantidadInvitados(cantidadInvitados);
+        this.duracionHorasEvento = duracionHorasEvento;
+        this.cantidadInvitados = cantidadInvitados;
+    }
+
+    public int getIndice() {
+        return indice;
+    }
+
+    public void setIndice(int indice) {
+        this.indice = indice;
     }
 
     public String getNombreEvento() {
@@ -95,9 +104,7 @@ public class Evento implements Serializable{
     }
 
     public void setDuracionHorasEvento(int duracionHorasEvento) {
-        if(duracionHorasEvento>0){
         this.duracionHorasEvento = duracionHorasEvento;
-        }
     }
 
     public String getLugarEvento() {
@@ -113,9 +120,8 @@ public class Evento implements Serializable{
     }
 
     public void setCantidadInvitados(int cantidadInvitados) {
-        if(cantidadInvitados>0){
         this.cantidadInvitados = cantidadInvitados;
-        }
+        
     }
 
     public EstadoEvento getEstadoEvento() {
@@ -134,8 +140,7 @@ public class Evento implements Serializable{
         this.serviciosEvento = serviciosEvento;
     }
     
-    
-    public void agregarSerivicio(ServicioProveedor servicio){
+    public void agregarServicio(ServicioProveedor servicio){
         serviciosEvento.add(servicio);
     }
     

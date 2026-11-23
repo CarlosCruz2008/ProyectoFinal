@@ -68,5 +68,15 @@ public class ServicioProveedor implements Serializable{
     public void setUnidadCobro(UnidadCobro unidadCobro) {
         this.unidadCobro = unidadCobro;
     }
+    
+    @Override
+    public String toString() {
+        return "ServicioProveedor{" +
+                "descripcion='" + descripcion + '\'' +
+                ", categoria=" + categoria +
+                ", costoUnitario=" + costoUnitario +
+                ", unidadCobro=" + unidadCobro +
+                '}';
+    }
  
 }

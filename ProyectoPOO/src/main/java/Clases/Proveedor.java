@@ -4,7 +4,11 @@ package Clases;
 import java.io.Serializable;
 import java.util.ArrayList;
 
+
 public class Proveedor  implements Serializable{
+
+
+
     private String nombreRazonSocial; 
     private String contacto;  
     private boolean activo; 
