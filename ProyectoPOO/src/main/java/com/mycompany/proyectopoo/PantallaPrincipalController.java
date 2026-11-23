@@ -59,7 +59,7 @@ public class PantallaPrincipalController implements Initializable {
     private TableColumn<Evento, Integer> clmcantidadInvitados;
     
     @FXML
-    private TableColumn<EstadoEvento, String> clmEstado;
+    private TableColumn<Evento, EstadoEvento> clmEstado;
 
     @FXML
     private Label lblCantidadPrecioseventos;
@@ -121,7 +121,7 @@ public class PantallaPrincipalController implements Initializable {
         btnverEventoSeleccionado.disableProperty().bind(tblEventosMostrados.getSelectionModel().selectedItemProperty().isNull());
         
         //solo prueba para verificar si carga bien
-        servicios.add(new ServicioProveedor("comida",CategoriaServicio.ALIMENTACION,10,UnidadCobro.POR_EVENTO));
+        servicios.add(new ServicioProveedor("comida",CategoriaServicio.ALIMENTACION,10,UnidadCobro.POR_INVITADO));
     }    
     
     @FXML

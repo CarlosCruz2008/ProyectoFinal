@@ -5,6 +5,7 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Spinner?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -13,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="530.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.proyectopoo.PantallaEdicionEventoController">
+<AnchorPane id="AnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="550.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.proyectopoo.PantallaEdicionEventoController">
    <children>
       <TextField fx:id="txtNombreEvento" layoutX="132.0" layoutY="235.0" prefHeight="25.0" prefWidth="243.0" />
       <TextField fx:id="txtNombreCliente" layoutX="84.0" layoutY="80.0" prefHeight="25.0" prefWidth="292.0" />
@@ -74,20 +75,51 @@
             </Button>
          </children>
       </VBox>
-      <Label layoutX="24.0" layoutY="524.0" text="SERVICIOS / PRODUCTOS">
+      <Label layoutX="533.0" layoutY="31.0" text="SERVICIOS / PRODUCTOS">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <TableView fx:id="tblServicios" layoutX="20.0" layoutY="556.0" prefHeight="137.0" prefWidth="489.0">
-        <columns>
-          <TableColumn fx:id="clmNombreServicio" prefWidth="297.0" text="Servicio" />
-          <TableColumn fx:id="clmUnidadCobro" prefWidth="102.0" text="Unidad de cobro" />
+      <TableView fx:id="tblServicios" layoutX="529.0" layoutY="63.0" prefHeight="137.0" prefWidth="489.0">
+         <columns>
+            <TableColumn fx:id="clmNombreServicio" prefWidth="297.0" text="Servicio" />
+            <TableColumn fx:id="clmUnidadCobro" prefWidth="102.0" text="Unidad de cobro" />
             <TableColumn fx:id="clmCostoUnitario" prefWidth="89.0" text="Costo unitario" />
-        </columns>
+         </columns>
       </TableView>
-      <Label layoutX="419.0" layoutY="714.0" text="COSTOS" />
-      <Button fx:id="btnAgregarServicio" layoutX="297.0" layoutY="520.0" mnemonicParsing="false" text="Agregar servicio" />
-      <Button fx:id="btnQuitarServicio" layoutX="418.0" layoutY="520.0" mnemonicParsing="false" text="Quitar servicio" />
+      <Label fx:id="lblCostoServicioSeleccionado" layoutX="712.0" layoutY="206.0" prefHeight="17.0" prefWidth="57.0" />
+      <ListView fx:id="listServiciosContratados" layoutX="530.0" layoutY="286.0" prefHeight="200.0" prefWidth="489.0" />
+      <Label layoutX="533.0" layoutY="253.0" prefHeight="17.0" prefWidth="158.0" text="SERVICIOS CONTRATADOS">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <Label layoutX="540.0" layoutY="206.0" prefHeight="17.0" prefWidth="171.0" text="Costo de servicio seleccioando:" />
+      <Label layoutX="798.0" layoutY="206.0" text="Costo acumulado:" />
+      <Label fx:id="lblCostoAcumulado" layoutX="901.0" layoutY="206.0" prefHeight="17.0" prefWidth="63.0" />
+      <Label layoutX="533.0" layoutY="31.0" text="SERVICIOS / PRODUCTOS">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <TableView fx:id="tblServicios" layoutX="529.0" layoutY="63.0" prefHeight="137.0" prefWidth="489.0">
+         <columns>
+            <TableColumn fx:id="clmNombreServicio" prefWidth="297.0" text="Servicio" />
+            <TableColumn fx:id="clmUnidadCobro" prefWidth="102.0" text="Unidad de cobro" />
+            <TableColumn fx:id="clmCostoUnitario" prefWidth="89.0" text="Costo unitario" />
+         </columns>
+      </TableView>
+      <Label fx:id="lblCostoServicioSeleccionado" layoutX="712.0" layoutY="206.0" prefHeight="17.0" prefWidth="57.0" />
+      <Button fx:id="btnAgregarServicio" layoutX="923.0" layoutY="27.0" mnemonicParsing="false" onAction="#AgregarServicio" text="Agregar servicio" />
+      <Button fx:id="btnQuitarServicio" layoutX="927.0" layoutY="248.0" mnemonicParsing="false" onAction="#QuitarServicio" text="Quitar servicio" />
+      <ListView fx:id="listServiciosContratados" layoutX="530.0" layoutY="286.0" prefHeight="200.0" prefWidth="489.0" />
+      <Label layoutX="533.0" layoutY="253.0" prefHeight="17.0" prefWidth="158.0" text="SERVICIOS CONTRATADOS">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <Label layoutX="540.0" layoutY="206.0" prefHeight="17.0" prefWidth="171.0" text="Costo de servicio seleccioando:" />
+      <Label layoutX="798.0" layoutY="206.0" text="Costo acumulado:" />
+      <Label fx:id="lblCostoAcumulado" layoutX="901.0" layoutY="206.0" prefHeight="17.0" prefWidth="63.0" />
    </children>
 </AnchorPane>

@@ -23,6 +23,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 public class PantallaEdicionEventoController implements Initializable {
 
     private ObservableList<TipoEvento> tiposEventos;
+    private ObservableList<ServicioProveedor> serviciosEvento;
     int indiceEvento;
     
     
@@ -86,7 +87,15 @@ public class PantallaEdicionEventoController implements Initializable {
     @FXML
     private Button btnQuitarServicio;
     
+    @FXML
+    private Label lblCostoServicioSeleccionado;
     
+    @FXML
+    private ListView<ServicioProveedor> listServiciosContratados;
+    
+    @FXML
+    private Label lblCostoAcumulado;
+  
     
     
     @Override
@@ -154,16 +163,47 @@ public class PantallaEdicionEventoController implements Initializable {
         indiceEvento = eventos.size();
         
         btnAgregarServicio.disableProperty().bind(tblServicios.getSelectionModel().selectedItemProperty().isNull());
-        btnQuitarServicio.disableProperty().bind(tblServicios.getSelectionModel().selectedItemProperty().isNull());
+        btnQuitarServicio.disableProperty().bind(listServiciosContratados.getSelectionModel().selectedItemProperty().isNull());
+        
+        serviciosEvento = FXCollections.observableArrayList();
+        if (ev != null) {
+            serviciosEvento.addAll(ev.getServiciosEvento());
+        }
+        listServiciosContratados.setItems(serviciosEvento);
+        
+        tblServicios.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) -> {
+        if (seleccionado != null) {
+            calcularCostoServicioSeleccionado();
+        }
+        });
+        
         
     }    
     
     @FXML
     public void cotizar(){
+        
+        if (txtNombreEvento.getText().isBlank()
+                || txtNombreCliente.getText().isBlank()
+                || txtContactoCliente.getText().isBlank()
+                || txtLugarEvento.getText().isBlank()
+                || cboTipoEvento.getValue() == null
+                || dpFecha.getValue() == null) {
+            
+            Alert alerta = new Alert(AlertType.WARNING);
+            alerta.setTitle("Datos incompletos");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Completa todos los campos antes de cotizar.");
+            alerta.initOwner(App.stage);
+            alerta.showAndWait();
+            return;
+        }
+
         Evento ev = PantallaPrincipalController.eventoSeleccionado;
 
         if (ev == null) {
-            eventos.add(new Evento(
+            //si no selecciono ningun evento crea uno nuevo
+            ev = new Evento(
                     indiceEvento++,
                     txtNombreEvento.getText(),
                     txtNombreCliente.getText(),
@@ -174,8 +214,14 @@ public class PantallaEdicionEventoController implements Initializable {
                     spMinuto.getValueFactory().getValue(),
                     spDuracionHoras.getValue(),
                     txtLugarEvento.getText(),
-                    spCantidadInvitados.getValue()));
+                    spCantidadInvitados.getValue());
+
+            for (ServicioProveedor s : serviciosEvento) {
+                ev.agregarServicio(s);
+            }
+            eventos.add(ev);
         } else {
+            // evento seleccionado
             ev.setNombreEvento(txtNombreEvento.getText());
             ev.setNombreCliente(txtNombreCliente.getText());
             ev.setContactoCliente(txtContactoCliente.getText());
@@ -186,14 +232,19 @@ public class PantallaEdicionEventoController implements Initializable {
             ev.setDuracionHorasEvento(spDuracionHoras.getValue());
             ev.setLugarEvento(txtLugarEvento.getText());
             ev.setCantidadInvitados(spCantidadInvitados.getValue());
-            ev.setEstadoEvento(EstadoEvento.COTIZADO);
         }
 
-        guardarArchivo();
-        PantallaPrincipalController.eventoSeleccionado = null;
+    ev.setEstadoEvento(EstadoEvento.COTIZADO);
 
-            btnCotizar.setDisable(true);
-    }
+    guardarArchivo();
+
+    PantallaPrincipalController.eventoSeleccionado = ev;
+    desactivarBotones();
+    btnCotizar.setDisable(true);
+    btnEditar.setDisable(false);
+    btnCancelar.setDisable(false);
+    btnConfirmar.setDisable(false);
+}
     
     @FXML
     public void editar(){
@@ -216,12 +267,41 @@ public class PantallaEdicionEventoController implements Initializable {
         PantallaPrincipalController.eventoSeleccionado = null;
         guardarArchivo();
     }
+
+    @FXML
+    private void AgregarServicio() {
+        ServicioProveedor servicio = tblServicios.getSelectionModel().getSelectedItem();
+        if (servicio == null) return;
+
+        serviciosEvento.add(servicio);
+
+        Evento ev = PantallaPrincipalController.eventoSeleccionado;
+        if (ev != null) {
+            ev.agregarServicio(servicio);
+            guardarArchivo();
+        }
+    }
+
+    @FXML
+    private void QuitarServicio() {
+        ServicioProveedor servicio = listServiciosContratados.getSelectionModel().getSelectedItem();
+        if (servicio == null) return;
+
+        serviciosEvento.remove(servicio);
+
+        Evento ev = PantallaPrincipalController.eventoSeleccionado;
+        if (ev != null) {
+            ev.getServiciosEvento().remove(servicio);
+            guardarArchivo();
+        }
+    }
     
     @FXML
     private void cambiarPantallaPrincipal() throws IOException {
         PantallaPrincipalController.eventoSeleccionado = null;
         App.setRoot("PantallaPrincipal");
     }
+    
     
     public void guardarArchivo(){
        try(ObjectOutputStream flujoSalida = new ObjectOutputStream(new FileOutputStream(ARCHIVO_EVENTOS.getTexto()))){
@@ -245,7 +325,7 @@ public class PantallaEdicionEventoController implements Initializable {
          spMinuto.getValueFactory().setValue(0);
          spDuracionHoras.getValueFactory().setValue(1);
     }
-    
+
     private void desactivarBotones(){
         txtNombreEvento.setEditable(false);
         txtNombreCliente.setEditable(false);
@@ -273,4 +353,30 @@ public class PantallaEdicionEventoController implements Initializable {
         spDuracionHoras.setMouseTransparent(false); 
         spCantidadInvitados.setMouseTransparent(false); 
     }
+    
+    private Evento eventoActual(){
+        Evento eventoActual = new Evento(
+                    1,
+                    txtNombreEvento.getText(),
+                    txtNombreCliente.getText(),
+                    txtContactoCliente.getText(),
+                    cboTipoEvento.getValue(),
+                    dpFecha.getValue(),
+                    spHora.getValueFactory().getValue(),
+                    spMinuto.getValueFactory().getValue(),
+                    spDuracionHoras.getValue(),
+                    txtLugarEvento.getText(),
+                    spCantidadInvitados.getValue());
+        
+        return eventoActual;
+    }
+    
+    private void calcularCostoServicioSeleccionado(){
+        ServicioProveedor servicioActual = tblServicios.getSelectionModel().getSelectedItem();
+         Double costo = servicioActual.calcularCobro(eventoActual());
+         
+         lblCostoServicioSeleccionado.setText(costo.toString());
+    }
+    
+
 }

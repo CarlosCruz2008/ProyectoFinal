@@ -140,7 +140,7 @@ public class Evento implements Serializable{
         this.serviciosEvento = serviciosEvento;
     }
     
-    public void agregarSerivicio(ServicioProveedor servicio){
+    public void agregarServicio(ServicioProveedor servicio){
         serviciosEvento.add(servicio);
     }
     
