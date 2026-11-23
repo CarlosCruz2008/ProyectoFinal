@@ -16,15 +16,16 @@
          </font></Label>
       <ComboBox fx:id="cboMeses" layoutX="228.0" layoutY="32.0" prefWidth="150.0" />
       <Label fx:id="lblCantidadPrecioseventos" layoutX="23.0" layoutY="346.0" prefHeight="17.0" prefWidth="86.0" text="Label" />
-      <TableView fx:id="tblEventosMostrados" layoutX="5.0" layoutY="74.0" prefHeight="253.0" prefWidth="759.0">
+      <TableView fx:id="tblEventosMostrados" layoutX="7.0" layoutY="75.0" prefHeight="253.0" prefWidth="757.0">
         <columns>
-          <TableColumn fx:id="clmNombreEvento" prefWidth="144.0" resizable="false" text="Nombre Evento" />
-          <TableColumn fx:id="clmFechaEvento" prefWidth="76.0" resizable="false" text="Fecha" />
-            <TableColumn fx:id="clmTipoEvento" prefWidth="82.00001525878906" resizable="false" text="Tipo" />
-            <TableColumn fx:id="clmLugarEvento" prefWidth="200.6666259765625" resizable="false" text="Lugar" />
-            <TableColumn fx:id="clmcantidadInvitados" prefWidth="90.00006103515625" resizable="false" text="Cant. Invitados" />
-            <TableColumn fx:id="clmEstado" prefWidth="87.3333740234375" resizable="false" text="Estado" />
-            <TableColumn fx:id="clmCostoFinal" prefWidth="81.33331298828125" resizable="false" text="Costo total" />
+            <TableColumn fx:id="clmNumeroEvento" prefWidth="31.33334445953369" resizable="false" text="No." />
+          <TableColumn fx:id="clmNombreEvento" prefWidth="186.66669082641602" resizable="false" text="Nombre Evento" />
+          <TableColumn fx:id="clmFechaEvento" minWidth="0.0" prefWidth="78.66664123535156" resizable="false" text="Fecha" />
+            <TableColumn fx:id="clmTipoEvento" prefWidth="87.99995422363281" resizable="false" text="Tipo" />
+            <TableColumn fx:id="clmLugarEvento" prefWidth="210.66665649414062" resizable="false" text="Lugar" />
+            <TableColumn fx:id="clmcantidadInvitados" minWidth="0.0" prefWidth="0.0" resizable="false" text="Cant. Invitados" />
+            <TableColumn fx:id="clmEstado" minWidth="0.0" prefWidth="78.0" resizable="false" text="Estado" />
+            <TableColumn fx:id="clmCostoFinal" minWidth="0.0" prefWidth="82.0" resizable="false" text="Costo total" />
         </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

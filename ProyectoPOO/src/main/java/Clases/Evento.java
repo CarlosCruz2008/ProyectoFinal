@@ -144,5 +144,15 @@ public class Evento implements Serializable{
         serviciosEvento.add(servicio);
     }
     
+    //esta funcion no es un getter de un atributo, sirve para mandarselo a la columna de costo total.
+    public String getCostoTotalFormato(){
+        double total = 0;
+        for( ServicioProveedor s: serviciosEvento){
+            total+=s.calcularCobro(this);
+        }
+        return String.format("L.%.2f",total);
+    }
+        
+    
     
 }
