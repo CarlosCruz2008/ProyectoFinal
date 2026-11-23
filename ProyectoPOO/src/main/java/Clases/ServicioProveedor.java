@@ -6,9 +6,9 @@ import java.io.Serializable;
 
 public class ServicioProveedor implements Serializable{
     private String descripcion; 
-    private CategoriaServicio categoria; 
+    private CategoriaServicio categoria;  //enum
     private double costoUnitario; 
-    private UnidadCobro unidadCobro;
+    private UnidadCobro unidadCobro; //enum 
 
     
     public ServicioProveedor(String descripcion, CategoriaServicio categoria, double costoUnitario, UnidadCobro unidadCobro){

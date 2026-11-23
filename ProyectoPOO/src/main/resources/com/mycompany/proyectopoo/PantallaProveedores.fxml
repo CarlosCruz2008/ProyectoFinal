@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<SplitPane dividerPositions="0.5" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="552.0" prefWidth="1180.0" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.proyectopoo.PantallaProveedoresController">
+  <items>
+    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="900.0">
+         <children>
+            <TableView layoutY="47.0" prefHeight="351.0" prefWidth="581.0">
+              <columns>
+                <TableColumn minWidth="0.0" prefWidth="100.66665661334991" text="Nombre" />
+                <TableColumn prefWidth="123.99996948242188" text="Contacto" />
+                  <TableColumn prefWidth="103.33331298828125" text="Estado" />
+              </columns>
+            </TableView>
+            <TextField layoutX="114.0" layoutY="406.0" prefHeight="25.0" prefWidth="168.0" />
+            <TextField layoutX="114.0" layoutY="444.0" prefHeight="25.0" prefWidth="168.0" />
+            <Button layoutX="42.0" layoutY="499.0" mnemonicParsing="false" text="Nuevo" />
+            <Button layoutX="169.0" layoutY="499.0" mnemonicParsing="false" text="Guardar" />
+            <Button layoutX="311.0" layoutY="499.0" mnemonicParsing="false" text="Estado" />
+            <Label layoutX="53.0" layoutY="410.0" text="Nombre:" />
+            <Label layoutX="51.0" layoutY="448.0" text="Contacto:" />
+            <Label layoutX="139.0" layoutY="14.0" text="Proveedor" />
+         </children></AnchorPane>
+    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="900.0">
+         <children>
+            <Label layoutX="95.0" layoutY="14.0" text="Servicios del proveedor: " />
+            <TableView layoutX="-1.0" layoutY="50.0" prefHeight="351.0" prefWidth="581.0">
+              <columns>
+                <TableColumn prefWidth="151.3333740234375" text="Descripcion" />
+                <TableColumn prefWidth="143.33331298828125" text="Categoria" />
+                  <TableColumn prefWidth="158.0" text="Costo Unitario" />
+                  <TableColumn prefWidth="128.0" text="Unidad Cobro" />
+              </columns>
+            </TableView>
+            <Button layoutX="66.0" layoutY="466.0" mnemonicParsing="false" text="Agregar" />
+            <Button layoutX="270.0" layoutY="466.0" mnemonicParsing="false" text="Editar" />
+            <Button layoutX="459.0" layoutY="466.0" mnemonicParsing="false" text="Eliminar" />
+         </children></AnchorPane>
+  </items>
+</SplitPane>

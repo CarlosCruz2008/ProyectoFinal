@@ -11,9 +11,9 @@ public class Proveedor  implements Serializable{
 
     private String nombreRazonSocial; 
     private String contacto;  
-    private boolean activo; 
+    private boolean activo=false;  //por defecto es false 
     private ArrayList<ServicioProveedor> listaServicios;
-    private int identificador; 
+    private int identificador;  //sera  unico 
 
     
 
@@ -21,7 +21,7 @@ public class Proveedor  implements Serializable{
         this.identificador = identificador;
         this.nombreRazonSocial = nombreRazonSocial;
         this.contacto = contacto;
-        this.activo = activo;
+        this.setActivo(true);  //al crearse cambia su estado a true 
         this.listaServicios = new ArrayList<>();
     }
 
@@ -29,7 +29,7 @@ public class Proveedor  implements Serializable{
     
     
     public void agregarServicio(ServicioProveedor servicio){
-        listaServicios.add(servicio); 
+        listaServicios.add(servicio); //al array que contendra cada obeto al inicializarse se la nadiran los serivicios que quiera 
     }
     
     public void eliminarServicio(ServicioProveedor servicio){
