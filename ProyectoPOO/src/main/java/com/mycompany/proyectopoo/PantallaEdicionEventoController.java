@@ -169,6 +169,7 @@ public class PantallaEdicionEventoController implements Initializable {
         if (ev != null) {
             serviciosEvento.addAll(ev.getServiciosEvento());
         }
+        listServiciosContratados.setItems(serviciosEvento);
         
         tblServicios.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) -> {
         if (seleccionado != null) {
