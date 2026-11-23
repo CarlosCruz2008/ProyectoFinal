@@ -39,15 +39,18 @@ public class PantallaPrincipalController implements Initializable {
     
     @FXML
     private ComboBox<Month> cboMeses;
-
+    
     @FXML
-    private TableColumn<Evento, Double> clmCostoFinal;
+    private TableColumn<Evento, String> clmCostoFinal;
 
     @FXML
     private TableColumn<Evento, LocalDate> clmFechaEvento;
 
     @FXML
     private TableColumn<Evento, String> clmLugarEvento;
+    
+    @FXML
+    private TableColumn <Evento, Integer> clmNumeroEvento;
 
     @FXML
     private TableColumn<Evento, String> clmNombreEvento;
@@ -110,13 +113,14 @@ public class PantallaPrincipalController implements Initializable {
         }
         
         tblEventosMostrados.setItems(eventos);
+        clmNumeroEvento.setCellValueFactory(new PropertyValueFactory<>("indice"));
         clmNombreEvento.setCellValueFactory(new PropertyValueFactory<>("nombreEvento"));
         clmFechaEvento.setCellValueFactory(new PropertyValueFactory<>("fechaEvento"));
         clmTipoEvento.setCellValueFactory(new PropertyValueFactory<>("tipoEvento"));
         clmLugarEvento.setCellValueFactory(new PropertyValueFactory<>("lugarEvento"));
         clmcantidadInvitados.setCellValueFactory(new PropertyValueFactory<>("cantidadInvitados"));
         clmEstado.setCellValueFactory(new PropertyValueFactory<>("estadoEvento"));
-        clmCostoFinal.setCellValueFactory(new PropertyValueFactory<>("costoTotal"));
+        clmCostoFinal.setCellValueFactory(new PropertyValueFactory<>("CostoTotalFormato"));
         
         btnverEventoSeleccionado.disableProperty().bind(tblEventosMostrados.getSelectionModel().selectedItemProperty().isNull());
         

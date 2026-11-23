@@ -12,6 +12,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -137,6 +138,7 @@ public class PantallaEdicionEventoController implements Initializable {
         btnEditar.setDisable(true);
         btnCancelar.setDisable(true);
         btnConfirmar.setDisable(true);
+
         
         //Si un evento es selccionado se cargara en el formulario
         Evento ev = PantallaPrincipalController.eventoSeleccionado;
@@ -160,7 +162,7 @@ public class PantallaEdicionEventoController implements Initializable {
         }
         
         //se carga la asignacion de indices
-        indiceEvento = eventos.size();
+        indiceEvento = eventos.size()+1;
         
         btnAgregarServicio.disableProperty().bind(tblServicios.getSelectionModel().selectedItemProperty().isNull());
         btnQuitarServicio.disableProperty().bind(listServiciosContratados.getSelectionModel().selectedItemProperty().isNull());
@@ -178,6 +180,15 @@ public class PantallaEdicionEventoController implements Initializable {
         });
         
         
+        //CALCULAR EL COSTO ACUMULADO DE LOS SERVICIOS
+        // cuando se agrega o quita un servicio
+        calcularCostoAcumulado();
+        serviciosEvento.addListener((ListChangeListener<ServicioProveedor>) c -> calcularCostoAcumulado());
+        // cuando cambian los datos de los que depende el costo
+        spCantidadInvitados.valueProperty().addListener((obs, a, n) -> calcularCostoAcumulado());
+        spDuracionHoras.valueProperty().addListener((obs, a, n) -> calcularCostoAcumulado());
+        
+        
     }    
     
     @FXML
@@ -189,7 +200,7 @@ public class PantallaEdicionEventoController implements Initializable {
                 || txtLugarEvento.getText().isBlank()
                 || cboTipoEvento.getValue() == null
                 || dpFecha.getValue() == null
-                ||  serviciosEvento.size()==0) {
+                || serviciosEvento.isEmpty()) {
             
             Alert alerta = new Alert(AlertType.WARNING);
             alerta.setTitle("Datos incompletos");
@@ -279,7 +290,6 @@ public class PantallaEdicionEventoController implements Initializable {
         Evento ev = PantallaPrincipalController.eventoSeleccionado;
         if (ev != null) {
             ev.agregarServicio(servicio);
-            guardarArchivo();
         }
     }
 
@@ -293,7 +303,6 @@ public class PantallaEdicionEventoController implements Initializable {
         Evento ev = PantallaPrincipalController.eventoSeleccionado;
         if (ev != null) {
             ev.getServiciosEvento().remove(servicio);
-            guardarArchivo();
         }
     }
     
@@ -339,6 +348,8 @@ public class PantallaEdicionEventoController implements Initializable {
         spMinuto.setMouseTransparent(true); 
         spDuracionHoras.setMouseTransparent(true); 
         spCantidadInvitados.setMouseTransparent(true); 
+        listServiciosContratados.setMouseTransparent(true);
+        tblServicios.setMouseTransparent(true);
     }
     
     private void activarBotones(){
@@ -353,6 +364,8 @@ public class PantallaEdicionEventoController implements Initializable {
         spMinuto.setMouseTransparent(false); 
         spDuracionHoras.setMouseTransparent(false); 
         spCantidadInvitados.setMouseTransparent(false); 
+        listServiciosContratados.setMouseTransparent(false);
+        tblServicios.setMouseTransparent(false);
     }
     
     private Evento eventoActual(){
@@ -375,9 +388,17 @@ public class PantallaEdicionEventoController implements Initializable {
     private void calcularCostoServicioSeleccionado(){
         ServicioProveedor servicioActual = tblServicios.getSelectionModel().getSelectedItem();
          Double costo = servicioActual.calcularCobro(eventoActual());
-         
-         lblCostoServicioSeleccionado.setText(costo.toString());
+        
+         lblCostoServicioSeleccionado.setText(String.format("L.%.2f",costo));
     }
     
-
+    private void calcularCostoAcumulado() {
+        Evento actual = eventoActual();
+        double total = 0;
+        for (ServicioProveedor s : serviciosEvento) {
+            total += s.calcularCobro(actual);
+        }
+        lblCostoAcumulado.setText(String.format("L.%.2f", total));
+    }
+    
 }
