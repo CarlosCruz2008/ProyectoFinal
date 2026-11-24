@@ -70,7 +70,10 @@ public class PantallaPrincipalController implements Initializable {
     @FXML
     private TableView<Evento> tblEventosMostrados;
     
-
+    //Boton de reportes
+    @FXML
+    private Button btnReportes;
+    
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -139,4 +142,9 @@ public class PantallaPrincipalController implements Initializable {
         App.setRoot("PantallaEdicionEvento");
     }
 
+    //Consultar los reportes
+    @FXML
+    public void solicitarReportes() throws IOException {
+        App.setRoot("PantallaReportes");
+    }
 }

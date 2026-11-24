@@ -47,11 +47,11 @@ public class ResumenTipoEvento {
     
     //Metodos
     public String getMontoTotalFormato(){
-        return String.format("L. ", montoTotal);
+        return String.format("L. %.2f", montoTotal);
     }
     
     public String getCostoPromedioFormato(){
-        return String.format("L. ", costoPromedio);
+        return String.format("L. %.2f", costoPromedio);
     }
     
     public void registrarEvento(double costo){

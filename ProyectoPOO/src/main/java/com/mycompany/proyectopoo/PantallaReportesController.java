@@ -8,6 +8,7 @@ import Clases.EstadoEvento;
 import Clases.Evento;
 import Clases.ResumenTipoEvento;
 import Clases.TipoEvento;
+import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
 import java.util.ResourceBundle;
@@ -61,6 +62,8 @@ public class PantallaReportesController implements Initializable {
     @FXML
     private Label resultadosTipo;
     
+    @FXML
+    private Button btnVolver;
     
     //Columnas tabla por fecha
     @FXML
@@ -75,13 +78,13 @@ public class PantallaReportesController implements Initializable {
     //Columna tabla por tipo de evento
     
     @FXML
-    private TableColumn<ResumenTipoEvento, TipoEvento>  tblclmCantidadEvento;
+    private TableColumn<ResumenTipoEvento, Integer>  tblclmCantidadEvento;
     
     @FXML
-    private TableColumn<ResumenTipoEvento, TipoEvento> tblclmCostoPorTipo;
+    private TableColumn<ResumenTipoEvento, Double> tblclmCostoPorTipo;
 
     @FXML
-    private TableColumn<ResumenTipoEvento, TipoEvento> tblclmCostoPromedio;
+    private TableColumn<ResumenTipoEvento, Double> tblclmCostoPromedio;
   
     @FXML
     private TableColumn<ResumenTipoEvento, TipoEvento> tblclmTipoEvento;
@@ -107,9 +110,9 @@ public class PantallaReportesController implements Initializable {
         
         tbclmNombreEvento.setCellValueFactory(new PropertyValueFactory<>("nombreEvento"));
         tblclmFechaEvento.setCellValueFactory(new PropertyValueFactory<>("fechaEvento"));
-        tblclmCostoPorFecha.setCellValueFactory(new PropertyValueFactory<>("getCostoTotalFormato"));
+        tblclmCostoPorFecha.setCellValueFactory(new PropertyValueFactory<>("CostoTotalFormato"));
         
-        tblclmCantidadEvento.setCellValueFactory(new PropertyValueFactory<>("cantidadEvento"));
+        tblclmCantidadEvento.setCellValueFactory(new PropertyValueFactory<>("cantidadEventos"));
         tblclmTipoEvento.setCellValueFactory(new PropertyValueFactory<>("tipoEvento"));
         tblclmCostoPorTipo.setCellValueFactory(new PropertyValueFactory<>("montoTotalFormato"));
         tblclmCostoPromedio.setCellValueFactory(new PropertyValueFactory<>("costoPromedioFormato"));
@@ -119,6 +122,13 @@ public class PantallaReportesController implements Initializable {
     
     
     //Comportamientos
+    
+    @FXML
+    public void volverPantallaPrincipal() throws IOException{
+        App.setRoot("PantallaPrincipal");
+    }
+    
+    
     @FXML
     public void ConsultarPorTipo(){
         LocalDate fechaInicial = dpFechaInicial.getValue();
@@ -146,18 +156,20 @@ public class PantallaReportesController implements Initializable {
         
         listaPorTipo.clear();
 
-        boolean estaEnRango = false;
+        
         double totalFacturado=0;
         int cantidadGeneral=0;
         
         for(TipoEvento a: TipoEvento.values()){
             ResumenTipoEvento resumen = new ResumenTipoEvento(a);
+            boolean estaEnRango = false;
             
             for(Evento evento: PantallaPrincipalController.eventos){
                 if((evento.getFechaEvento().isEqual(fechaInicial) || evento.getFechaEvento().isAfter(fechaInicial)) 
                     && (evento.getFechaEvento().isEqual(fechaFinal) || evento.getFechaEvento().isBefore(fechaFinal))){
                     
                     estaEnRango=true;
+             
                 }
                 
                 if(estaEnRango && evento.getTipoEvento()==a && evento.getEstadoEvento()!=EstadoEvento.CANCELADO){
@@ -212,12 +224,13 @@ public class PantallaReportesController implements Initializable {
         
         listaPorFecha.clear();
         
-        boolean estaEnRango = false;
+        
         double totalFacturado=0;
         int cantidadEventos=0;
         
         //Comprobar si esta en el rango de fechas
         for(Evento a: PantallaPrincipalController.eventos){
+            boolean estaEnRango = false;
             
             if((a.getFechaEvento().isEqual(fechaInicial) || a.getFechaEvento().isAfter(fechaInicial)) 
                     && (a.getFechaEvento().isEqual(fechaFinal) || a.getFechaEvento().isBefore(fechaFinal))){

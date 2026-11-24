@@ -13,86 +13,95 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="900.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.proyectopoo.PantallaReportesController">
+<AnchorPane id="AnchorPane" prefHeight="700.0" prefWidth="651.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.proyectopoo.PantallaReportesController">
    <children>
-      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="900.0" prefWidth="650.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-        <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="900.0" prefWidth="650.0">
+      <VBox id="lblTitulo" prefHeight="610.0" prefWidth="860.0" spacing="15.0" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="26.0">
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+         <children>
+            <Button fx:id="btnVolver" mnemonicParsing="false" onAction="#volverPantallaPrincipal" text="Volver" />
+            <Label alignment="CENTER" prefHeight="20.0" prefWidth="622.0" text="Reportes Del Sistema">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Label>
+            <Line endX="489.29290771484375" endY="-2.071068048477173" startX="-100.0" />
+            <HBox prefHeight="80.0" prefWidth="200.0" spacing="30.0">
                <children>
-                  <VBox id="lblTitulo" prefHeight="610.0" prefWidth="860.0" spacing="15.0" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="26.0">
-                     <padding>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-                     </padding>
+                  <VBox prefHeight="80.0" prefWidth="336.0">
                      <children>
-                        <Label alignment="CENTER" prefHeight="20.0" prefWidth="622.0" text="Reportes Del Sistema">
+                        <Label prefHeight="33.0" prefWidth="105.0" text="Fecha Inicial">
                            <font>
-                              <Font name="System Bold" size="20.0" />
+                              <Font name="System Bold" size="14.0" />
                            </font>
                         </Label>
-                        <Line endX="489.29290771484375" endY="-2.071068048477173" startX="-100.0" />
-                        <HBox prefHeight="80.0" prefWidth="200.0" spacing="30.0">
+                        <DatePicker fx:id="dpFechaInicial" prefHeight="20.0" prefWidth="280.0" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="80.0" prefWidth="323.0">
+                     <children>
+                        <Label prefHeight="33.0" prefWidth="100.0" text="Fecha Final">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <DatePicker fx:id="dpFechaFinal" prefHeight="25.0" prefWidth="280.0" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox prefHeight="300.0" prefWidth="820.0" spacing="10.0">
+               <children>
+                  <Label text="Reporte Por Rango de Fechas">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <ScrollPane hbarPolicy="NEVER" prefHeight="186.0" prefWidth="436.0">
+                    <content>
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="589.0">
                            <children>
-                              <VBox prefHeight="80.0" prefWidth="336.0">
-                                 <children>
-                                    <Label prefHeight="33.0" prefWidth="105.0" text="Fecha Inicial">
-                                       <font>
-                                          <Font name="System Bold" size="14.0" />
-                                       </font>
-                                    </Label>
-                                    <DatePicker fx:id="dpFechaInicial" prefHeight="20.0" prefWidth="280.0" />
-                                 </children>
-                              </VBox>
-                              <VBox prefHeight="80.0" prefWidth="323.0">
-                                 <children>
-                                    <Label prefHeight="33.0" prefWidth="100.0" text="Fecha Final">
-                                       <font>
-                                          <Font name="System Bold" size="14.0" />
-                                       </font>
-                                    </Label>
-                                    <DatePicker fx:id="dpFechaFinal" prefHeight="25.0" prefWidth="280.0" />
-                                 </children>
-                              </VBox>
-                           </children>
-                        </HBox>
-                        <VBox prefHeight="300.0" prefWidth="820.0" spacing="10.0">
-                           <children>
-                              <Label text="Reporte Por Rango de Fechas">
-                                 <font>
-                                    <Font name="System Bold" size="18.0" />
-                                 </font>
-                              </Label>
-                              <TableView fx:id="tbTablaFechas" prefHeight="180.0" prefWidth="820.0">
+                              <TableView fx:id="tbTablaFechas" prefHeight="180.0" prefWidth="591.0">
                                 <columns>
-                                  <TableColumn fx:id="tbclmNombreEvento" prefWidth="250.0" text="Nombre del evento" />
-                                  <TableColumn fx:id="tblclmFechaEvento" prefWidth="150.0" text="Fecha" />
-                                    <TableColumn fx:id="tblclmCostoPorFecha" prefWidth="189.0" text="Costo total" />
+                                  <TableColumn fx:id="tbclmNombreEvento" prefWidth="176.0" text="Nombre del evento" />
+                                  <TableColumn fx:id="tblclmFechaEvento" prefWidth="208.0" text="Fecha" />
+                                    <TableColumn fx:id="tblclmCostoPorFecha" prefWidth="205.0" text="Costo total" />
                                 </columns>
                               </TableView>
-                              <HBox prefHeight="45.0" prefWidth="200.0" spacing="40.0">
-                                 <children>
-                                    <Label prefHeight="20.0" prefWidth="168.0" text="Cantidad eventos: 0 ">
-                                       <font>
-                                          <Font size="14.0" />
-                                       </font>
-                                    </Label>
-                                    <Label text="Total Facturado: o">
-                                       <font>
-                                          <Font size="14.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                              </HBox>
-                              <Button fx:id="btConsultarPorFecha" alignment="CENTER" mnemonicParsing="false" onAction="#ConsultarPorFecha" prefHeight="35.0" prefWidth="130.0" text="Consultar Por Fechas" />
                            </children>
-                        </VBox>
-                        <VBox layoutX="20.0" layoutY="179.0" prefHeight="300.0" prefWidth="820.0" spacing="10.0">
+                        </AnchorPane>
+                    </content>
+                  </ScrollPane>
+                  <HBox prefHeight="45.0" prefWidth="200.0" spacing="40.0">
+                     <children>
+                        <Label fx:id="cantidadFecha" prefHeight="20.0" prefWidth="250.0" text="Cantidad eventos: 0 ">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="resultadosFecha" text="Total Facturado: o">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+                  <Button fx:id="btConsultarPorFecha" alignment="CENTER" mnemonicParsing="false" onAction="#ConsultarPorFecha" prefHeight="35.0" prefWidth="130.0" text="Consultar Por Fechas" />
+               </children>
+            </VBox>
+            <VBox layoutX="20.0" layoutY="179.0" prefHeight="300.0" prefWidth="820.0" spacing="10.0">
+               <children>
+                  <Label text="Reporte Por Tipo De Evento">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <ScrollPane hbarPolicy="NEVER" prefHeight="186.0" prefWidth="565.0">
+                    <content>
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="590.0">
                            <children>
-                              <Label text="Reporte Por Tipo De Evento">
-                                 <font>
-                                    <Font name="System Bold" size="18.0" />
-                                 </font>
-                              </Label>
-                              <TableView fx:id="tbTablaEventos" prefHeight="180.0" prefWidth="820.0">
+                              <TableView fx:id="tbTablaEventos" layoutX="-3.0" prefHeight="180.0" prefWidth="591.0">
                                  <columns>
                                     <TableColumn fx:id="tblclmTipoEvento" prefWidth="153.0" text="Tipo" />
                                     <TableColumn fx:id="tblclmCantidadEvento" prefWidth="154.0" text="Cantidad" />
@@ -100,28 +109,28 @@
                                     <TableColumn fx:id="tblclmCostoPromedio" minWidth="7.0" prefWidth="138.0" text="Costo Promedio" />
                                  </columns>
                               </TableView>
-                              <HBox prefHeight="45.0" prefWidth="200.0" spacing="40.0">
-                                 <children>
-                                    <Label prefHeight="20.0" prefWidth="168.0" text="Cantidad eventos: 0 ">
-                                       <font>
-                                          <Font size="14.0" />
-                                       </font>
-                                    </Label>
-                                    <Label text="Total Facturado: o">
-                                       <font>
-                                          <Font size="14.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                              </HBox>
-                              <Button fx:id="btConsultarPorTipo" alignment="CENTER" mnemonicParsing="false" onAction="#ConsultarPorTipo" prefHeight="35.0" prefWidth="130.0" text="Consultar Por Fechas" />
                            </children>
-                        </VBox>
+                        </AnchorPane>
+                    </content>
+                  </ScrollPane>
+                  <HBox prefHeight="45.0" prefWidth="200.0" spacing="40.0">
+                     <children>
+                        <Label fx:id="cantidadTipo" prefHeight="20.0" prefWidth="250.0" text="Cantidad eventos: 0 ">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="resultadosTipo" text="Total Facturado: o">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
                      </children>
-                  </VBox>
+                  </HBox>
+                  <Button fx:id="btConsultarPorTipo" alignment="CENTER" mnemonicParsing="false" onAction="#ConsultarPorTipo" prefHeight="35.0" prefWidth="130.0" text="Consultar Por Fechas" />
                </children>
-            </AnchorPane>
-        </content>
-      </ScrollPane>
+            </VBox>
+         </children>
+      </VBox>
    </children>
 </AnchorPane>
