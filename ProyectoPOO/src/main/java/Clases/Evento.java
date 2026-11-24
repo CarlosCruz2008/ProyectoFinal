@@ -152,6 +152,14 @@ public class Evento implements Serializable{
         }
         return String.format("L.%.2f",total);
     }
+    
+    public double getCostoTotal(){
+        double total = 0;
+        for( ServicioProveedor s: serviciosEvento){
+            total+=s.calcularCobro(this);
+        }
+        return total;
+    }
         
     
     
