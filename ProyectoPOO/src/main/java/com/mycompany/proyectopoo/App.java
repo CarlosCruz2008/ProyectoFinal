@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import javafx.stage.Modality;
 
 
 public class App extends Application {
@@ -36,6 +37,17 @@ public class App extends Application {
 
     public static void main(String[] args) {
         launch();
+    }
+    
+    static void AbrirVentanaEncima(String fxml) throws IOException {
+        Parent root = loadFXML(fxml);
+
+        Stage ventana = new Stage();
+        ventana.initOwner(stage);                         
+        ventana.initModality(Modality.APPLICATION_MODAL); 
+        ventana.setScene(new Scene(root));
+        ventana.setResizable(false);
+        ventana.show();                                   
     }
 
 }

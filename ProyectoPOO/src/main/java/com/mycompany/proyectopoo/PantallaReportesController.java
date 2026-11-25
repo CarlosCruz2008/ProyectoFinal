@@ -22,6 +22,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -125,7 +126,8 @@ public class PantallaReportesController implements Initializable {
     
     @FXML
     public void volverPantallaPrincipal() throws IOException{
-        App.setRoot("PantallaPrincipal");
+        Stage ventana = (Stage) btnVolver.getScene().getWindow();
+        ventana.close();
     }
     
     

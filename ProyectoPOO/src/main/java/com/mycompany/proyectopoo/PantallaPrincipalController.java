@@ -134,17 +134,17 @@ public class PantallaPrincipalController implements Initializable {
     @FXML
     private void cambiarEdicion() throws IOException {
         eventoSeleccionado = tblEventosMostrados.getSelectionModel().getSelectedItem();
-        App.setRoot("PantallaEdicionEvento");
+        App.AbrirVentanaEncima("PantallaEdicionEvento");
     }
     
     @FXML
     private void AgregarEvento() throws IOException {
-        App.setRoot("PantallaEdicionEvento");
+        App.AbrirVentanaEncima("PantallaEdicionEvento");
     }
 
     //Consultar los reportes
     @FXML
     public void solicitarReportes() throws IOException {
-        App.setRoot("PantallaReportes");
+        App.AbrirVentanaEncima("PantallaReportes");
     }
 }

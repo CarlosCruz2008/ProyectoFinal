@@ -19,6 +19,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
 
 
 public class PantallaEdicionEventoController implements Initializable {
@@ -39,6 +40,9 @@ public class PantallaEdicionEventoController implements Initializable {
 
     @FXML
     private Button btnCotizar;
+    
+    @FXML
+    private Button btnVolver;
 
     @FXML
     private ComboBox<TipoEvento> cboTipoEvento;
@@ -309,7 +313,8 @@ public class PantallaEdicionEventoController implements Initializable {
     @FXML
     private void cambiarPantallaPrincipal() throws IOException {
         PantallaPrincipalController.eventoSeleccionado = null;
-        App.setRoot("PantallaPrincipal");
+        Stage ventana = (Stage) btnVolver.getScene().getWindow();
+        ventana.close();
     }
     
     
