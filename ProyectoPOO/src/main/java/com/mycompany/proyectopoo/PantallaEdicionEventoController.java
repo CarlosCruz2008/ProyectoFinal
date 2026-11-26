@@ -11,6 +11,7 @@ import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ResourceBundle;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
@@ -24,9 +25,10 @@ import javafx.stage.Stage;
 
 public class PantallaEdicionEventoController implements Initializable {
 
-    private ObservableList<TipoEvento> tiposEventos;
-    private ObservableList<ServicioProveedor> serviciosEvento;
-    int indiceEvento;
+    
+    private ObservableList<TipoEvento> tiposEventos;// lista para la combobox de los tipos, GRADUACION etc.
+    private ObservableList<ServicioProveedor> serviciosEvento; //si se selecciona un evento se cargaran los servicios del evento en esta lista.
+    int indiceEvento;//indice que se carga a partir de la cantidad de eventos guardados en el txt.
     
     
     @FXML
@@ -96,7 +98,13 @@ public class PantallaEdicionEventoController implements Initializable {
     private Label lblCostoServicioSeleccionado;
     
     @FXML
-    private ListView<ServicioProveedor> listServiciosContratados;
+    private TableView<ServicioProveedor> tblServicioContratado;
+    
+    @FXML
+    private TableColumn<ServicioProveedor, String> clmServicioContradado;
+
+    @FXML
+    private TableColumn<ServicioProveedor, String> clmTotalServicio;
     
     @FXML
     private Label lblCostoAcumulado;
@@ -120,19 +128,12 @@ public class PantallaEdicionEventoController implements Initializable {
         clmNombreServicio.setCellValueFactory(new PropertyValueFactory<>("descripcion"));
         clmUnidadCobro.setCellValueFactory(new PropertyValueFactory<>("unidadCobro"));
         
-        // ambos para evitar fechas pasadas
-        dpFecha.setDayCellFactory(picker -> new DateCell() {
-            @Override
-            public void updateItem(LocalDate fecha, boolean empty) {
-                super.updateItem(fecha, empty);
-                setDisable(empty || fecha.isBefore(LocalDate.now()));
-            }
-        });
+
         dpFecha.valueProperty().addListener((obs, anterior, nueva) -> {
             if (nueva != null && nueva.isBefore(LocalDate.now())) {
             Alert mensaje =  new Alert(AlertType.INFORMATION);
             mensaje.setTitle("Fecha no valida");
-            mensaje.setHeaderText("fecha insertada no valida, se formateo a la fecha anterior.");
+            mensaje.setHeaderText("fecha insertada no valida.");
             mensaje.initOwner(App.stage);
             mensaje.show();
             dpFecha.setValue(anterior);
@@ -169,14 +170,33 @@ public class PantallaEdicionEventoController implements Initializable {
         indiceEvento = eventos.size()+1;
         
         btnAgregarServicio.disableProperty().bind(tblServicios.getSelectionModel().selectedItemProperty().isNull());
-        btnQuitarServicio.disableProperty().bind(listServiciosContratados.getSelectionModel().selectedItemProperty().isNull());
+        btnQuitarServicio.disableProperty().bind(tblServicioContratado.getSelectionModel().selectedItemProperty().isNull());
         
+        //se guardan los datos del evento en un observablelist despues se guardan en la tabla de servicioscontratados.
         serviciosEvento = FXCollections.observableArrayList();
         if (ev != null) {
             serviciosEvento.addAll(ev.getServiciosEvento());
         }
-        listServiciosContratados.setItems(serviciosEvento);
+        tblServicioContratado.setItems(serviciosEvento);
+        clmServicioContradado.setCellValueFactory(new PropertyValueFactory("descripcion"));
+        clmTotalServicio.setCellValueFactory(cellData -> {
+        ServicioProveedor servicio = cellData.getValue();
+        double total = servicio.calcularCobro(eventoActual());
+        return new SimpleStringProperty(String.format("L.%.2f", total));
+         });
         
+        //actualiza la tabla al cambiar la cantidad de horas, invitados.
+        spCantidadInvitados.valueProperty().addListener((obs, a, n) -> {
+            calcularCostoAcumulado();
+            tblServicioContratado.refresh();
+        });
+        spDuracionHoras.valueProperty().addListener((obs, a, n) -> {
+            calcularCostoAcumulado();
+            tblServicioContratado.refresh();
+        });
+        
+        
+        //label interactiva con el servicio seleccionado, muestra el costo que tendra en el evento.
         tblServicios.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) -> {
         if (seleccionado != null) {
             calcularCostoServicioSeleccionado();
@@ -188,7 +208,7 @@ public class PantallaEdicionEventoController implements Initializable {
         // cuando se agrega o quita un servicio
         calcularCostoAcumulado();
         serviciosEvento.addListener((ListChangeListener<ServicioProveedor>) c -> calcularCostoAcumulado());
-        // cuando cambian los datos de los que depende el costo
+        // se activara cada uno dependiendo si el servicio es por hora, invitados o evento.
         spCantidadInvitados.valueProperty().addListener((obs, a, n) -> calcularCostoAcumulado());
         spDuracionHoras.valueProperty().addListener((obs, a, n) -> calcularCostoAcumulado());
         
@@ -206,7 +226,7 @@ public class PantallaEdicionEventoController implements Initializable {
                 || dpFecha.getValue() == null
                 || serviciosEvento.isEmpty()) {
             
-            Alert alerta = new Alert(AlertType.WARNING);
+            Alert alerta = new Alert(AlertType.INFORMATION);
             alerta.setTitle("Datos incompletos");
             alerta.setHeaderText(null);
             alerta.setContentText("Completa todos los campos antes de cotizar.");
@@ -299,7 +319,7 @@ public class PantallaEdicionEventoController implements Initializable {
 
     @FXML
     private void QuitarServicio() {
-        ServicioProveedor servicio = listServiciosContratados.getSelectionModel().getSelectedItem();
+        ServicioProveedor servicio = tblServicioContratado.getSelectionModel().getSelectedItem();
         if (servicio == null) return;
 
         serviciosEvento.remove(servicio);
@@ -353,7 +373,7 @@ public class PantallaEdicionEventoController implements Initializable {
         spMinuto.setMouseTransparent(true); 
         spDuracionHoras.setMouseTransparent(true); 
         spCantidadInvitados.setMouseTransparent(true); 
-        listServiciosContratados.setMouseTransparent(true);
+        tblServicioContratado.setMouseTransparent(true);
         tblServicios.setMouseTransparent(true);
     }
     
@@ -369,10 +389,11 @@ public class PantallaEdicionEventoController implements Initializable {
         spMinuto.setMouseTransparent(false); 
         spDuracionHoras.setMouseTransparent(false); 
         spCantidadInvitados.setMouseTransparent(false); 
-        listServiciosContratados.setMouseTransparent(false);
+        tblServicioContratado.setMouseTransparent(false);
         tblServicios.setMouseTransparent(false);
     }
     
+    //crea una calse anonima a partir de los datos que estan en los cuadros.
     private Evento eventoActual(){
         Evento eventoActual = new Evento(
                     1,
@@ -386,17 +407,17 @@ public class PantallaEdicionEventoController implements Initializable {
                     spDuracionHoras.getValue(),
                     txtLugarEvento.getText(),
                     spCantidadInvitados.getValue());
-        
         return eventoActual;
     }
     
+    //metodo que carga datos en la label del metodo seleccionado.
     private void calcularCostoServicioSeleccionado(){
         ServicioProveedor servicioActual = tblServicios.getSelectionModel().getSelectedItem();
          Double costo = servicioActual.calcularCobro(eventoActual());
         
          lblCostoServicioSeleccionado.setText(String.format("L.%.2f",costo));
     }
-    
+    //para label de costo acumulado.
     private void calcularCostoAcumulado() {
         Evento actual = eventoActual();
         double total = 0;
