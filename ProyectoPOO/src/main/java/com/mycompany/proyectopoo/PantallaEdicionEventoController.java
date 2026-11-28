@@ -133,7 +133,7 @@ public class PantallaEdicionEventoController implements Initializable {
             if (nueva != null && nueva.isBefore(LocalDate.now())) {
             Alert mensaje =  new Alert(AlertType.INFORMATION);
             mensaje.setTitle("Fecha no valida");
-            mensaje.setHeaderText("fecha insertada no valida.");
+            mensaje.setHeaderText("fecha no valida.");
             mensaje.initOwner(App.stage);
             mensaje.show();
             dpFecha.setValue(anterior);

@@ -93,7 +93,7 @@
          </font>
       </Label>
       <Label layoutX="540.0" layoutY="206.0" prefHeight="17.0" prefWidth="171.0" text="Costo de servicio seleccionado:" />
-      <Label layoutX="828.0" layoutY="206.0" text="Costo Total:" />
+      <Label layoutX="840.0" layoutY="206.0" text="Subtotal:" />
       <Label fx:id="lblCostoAcumulado" layoutX="901.0" layoutY="206.0" prefHeight="17.0" prefWidth="63.0" />
       <TableView fx:id="tblServicios" layoutX="529.0" layoutY="63.0" prefHeight="137.0" prefWidth="489.0">
          <columns>
