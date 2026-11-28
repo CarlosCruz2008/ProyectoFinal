@@ -14,10 +14,13 @@ import java.util.ArrayList;
 public class GestionProveedores implements Serializable{
 
     private ArrayList<Proveedor> listaProveedores;
+    private static GestionProveedores instancia;
 
     public GestionProveedores(){
         this.listaProveedores = new ArrayList<>();
     }
+
+    
     
     //para evitar que puedan tenr el mismo identificador es mejor basarse en el id mas al alto, ya que se podrian eliminar proveedores y se podria repetir  
     public int generarIdentificador(){

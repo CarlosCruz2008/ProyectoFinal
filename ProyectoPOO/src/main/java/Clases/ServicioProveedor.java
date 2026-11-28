@@ -9,6 +9,9 @@ public class ServicioProveedor implements Serializable{
     private CategoriaServicio categoria;  //enum
     private double costoUnitario; 
     private UnidadCobro unidadCobro; //enum 
+    private boolean activo; 
+
+   
 
     
     public ServicioProveedor(String descripcion, CategoriaServicio categoria, double costoUnitario, UnidadCobro unidadCobro){
@@ -16,6 +19,7 @@ public class ServicioProveedor implements Serializable{
         this.descripcion= descripcion; 
         this.unidadCobro= unidadCobro;
         setCostoUnitario(costoUnitario);
+        this.activo= true; 
     }
     
     public double calcularCobro(Evento evento){
@@ -69,13 +73,22 @@ public class ServicioProveedor implements Serializable{
         this.unidadCobro = unidadCobro;
     }
     
+     public boolean isActivo() {
+        return activo;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
+    }
+    
     @Override
     public String toString() {
         return "ServicioProveedor{" +
-                "descripcion='" + descripcion + '\'' +
-                ", categoria=" + categoria +
-                ", costoUnitario=" + costoUnitario +
-                ", unidadCobro=" + unidadCobro +
+                "descripcion= '" + descripcion + '\'' +
+                ", categoria= " + categoria +
+                ", costoUnitario =" + costoUnitario +
+                ", unidadCobro =" + unidadCobro +
+                ", activo= "+ activo+
                 '}';
     }
  
