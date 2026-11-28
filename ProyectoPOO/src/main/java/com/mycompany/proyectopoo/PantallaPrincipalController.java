@@ -127,6 +127,12 @@ public class PantallaPrincipalController implements Initializable {
         
         btnverEventoSeleccionado.disableProperty().bind(tblEventosMostrados.getSelectionModel().selectedItemProperty().isNull());
         
+        //cada vez que se actualiza la lista se actualiza la label del costo total.
+        cargarCostoTotalDeEventos();
+        eventos.addListener((ListChangeListener<Evento>)change->{
+            cargarCostoTotalDeEventos();
+        });
+        
         //solo prueba para verificar si carga bien
         servicios.add(new ServicioProveedor("comida",CategoriaServicio.ALIMENTACION,10,UnidadCobro.POR_INVITADO));
     }    
@@ -146,5 +152,15 @@ public class PantallaPrincipalController implements Initializable {
     @FXML
     public void solicitarReportes() throws IOException {
         App.AbrirVentanaEncima("PantallaReportes");
+    }
+    
+    private void cargarCostoTotalDeEventos(){
+        double totalDeEventos = 0;
+        for (int i = 0;i<eventos.size();i++){
+            if(eventos.get(i).getEstadoEvento() != EstadoEvento.CANCELADO){
+            totalDeEventos += eventos.get(i).getCostoTotal();
+            }
+        }
+        lblCantidadPrecioseventos.setText(String.format("Total de eventos : L.%.2f",totalDeEventos));
     }
 }

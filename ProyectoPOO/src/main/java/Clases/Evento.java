@@ -97,7 +97,6 @@ public class Evento implements Serializable{
     public void setHoraEvento(LocalTime horaEvento) {
         this.horaEvento = horaEvento;
     }
-    
 
     public int getDuracionHorasEvento() {
         return duracionHorasEvento;
@@ -121,7 +120,6 @@ public class Evento implements Serializable{
 
     public void setCantidadInvitados(int cantidadInvitados) {
         this.cantidadInvitados = cantidadInvitados;
-        
     }
 
     public EstadoEvento getEstadoEvento() {
@@ -146,21 +144,32 @@ public class Evento implements Serializable{
     
     //esta funcion no es un getter de un atributo, sirve para mandarselo a la columna de costo total.
     public String getCostoTotalFormato(){
+        double subtotal = 0;
         double total = 0;
         for( ServicioProveedor s: serviciosEvento){
-            total+=s.calcularCobro(this);
+            subtotal+=s.calcularCobro(this);
         }
+        total = subtotal + (subtotal*0.15);
         return String.format("L.%.2f",total);
     }
     
     public double getCostoTotal(){
+        double subtotal = 0;
         double total = 0;
         for( ServicioProveedor s: serviciosEvento){
-            total+=s.calcularCobro(this);
+            subtotal+=s.calcularCobro(this);
         }
+        total = subtotal + (subtotal*0.15);
         return total;
     }
-        
     
+    public double getCostoSubtotal(){
+        double subtotal = 0;
+        for( ServicioProveedor s: serviciosEvento){
+            subtotal+=s.calcularCobro(this);
+        }
+        return subtotal; 
+    }
+        
     
 }
