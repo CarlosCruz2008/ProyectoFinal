@@ -40,6 +40,9 @@ public class PantallaPrincipalController implements Initializable {
     private Button btnAgregarEvento;
     
     @FXML
+    private Button btnProveedores;
+    
+    @FXML
     private Button btnverEventoSeleccionado;
     
     @FXML
@@ -104,6 +107,7 @@ public class PantallaPrincipalController implements Initializable {
             System.getLogger(PantallaPrincipalController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
         
+        ///hay que cargar todos los servicios aca.
         try(ObjectInputStream flujoEntrada = new ObjectInputStream(new FileInputStream(NombresArchivos.ARCHIVO_SERVICIOS.getTexto()))){
            while(true){
                servicios.add((ServicioProveedor)flujoEntrada.readObject());
@@ -164,6 +168,11 @@ public class PantallaPrincipalController implements Initializable {
     @FXML
     private void AgregarEvento() throws IOException {
         App.AbrirVentanaEncima("PantallaEdicionEvento");
+    }
+    
+    @FXML
+    private void ventanaProveedores() throws IOException {
+        App.AbrirVentanaEncima("PantallaProveedores");
     }
 
     //Consultar los reportes
