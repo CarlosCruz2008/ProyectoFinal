@@ -31,64 +31,29 @@ import javafx.stage.Stage;
  */
 public class PantallaReportesController implements Initializable {
 
-    //Componenetes
-    
-    @FXML
-    private DatePicker dpFechaInicial;
-    
-    @FXML
-    private DatePicker dpFechaFinal;
-    
-    @FXML
-    private TableView<Evento> tbTablaFechas;
-    
-    @FXML
-    private TableView<ResumenTipoEvento> tbTablaEventos;
-     
-    @FXML
-    private Button btConsultarPorFecha;
-    
-    @FXML
-    private Button btConsultarPorTipo;
-    
-    @FXML
-    private Label cantidadFecha;
-    
-    @FXML
-    private Label cantidadTipo;
-    
-    @FXML
-    private Label resultadosFecha;
-    
-    @FXML
-    private Label resultadosTipo;
-    
-    @FXML
-    private Button btnVolver;
-    
-    //Columnas tabla por fecha
-    @FXML
-    private TableColumn<Evento, String> tbclmNombreEvento;
+    // Filtros y acciones del reporte
+    @FXML private DatePicker dpFechaInicial;
+    @FXML private DatePicker dpFechaFinal;
+    @FXML private Button btConsultarPorFecha;
+    @FXML private Button btConsultarPorTipo;
+    @FXML private Button btnVolver;
 
-    @FXML
-    private TableColumn<Evento, LocalDate> tblclmFechaEvento;
-    
-    @FXML
-    private TableColumn<Evento, String> tblclmCostoPorFecha;
-    
-    //Columna tabla por tipo de evento
-    
-    @FXML
-    private TableColumn<ResumenTipoEvento, Integer>  tblclmCantidadEvento;
-    
-    @FXML
-    private TableColumn<ResumenTipoEvento, Double> tblclmCostoPorTipo;
+    // Resultados por fecha
+    @FXML private TableView<Evento> tbTablaFechas;
+    @FXML private TableColumn<Evento, String> tbclmNombreEvento;
+    @FXML private TableColumn<Evento, LocalDate> tblclmFechaEvento;
+    @FXML private TableColumn<Evento, String> tblclmCostoPorFecha;
+    @FXML private Label cantidadFecha;
+    @FXML private Label resultadosFecha;
 
-    @FXML
-    private TableColumn<ResumenTipoEvento, Double> tblclmCostoPromedio;
-  
-    @FXML
-    private TableColumn<ResumenTipoEvento, TipoEvento> tblclmTipoEvento;
+    // Resultados por tipo de evento
+    @FXML private TableView<ResumenTipoEvento> tbTablaEventos;
+    @FXML private TableColumn<ResumenTipoEvento, TipoEvento> tblclmTipoEvento;
+    @FXML private TableColumn<ResumenTipoEvento, Integer> tblclmCantidadEvento;
+    @FXML private TableColumn<ResumenTipoEvento, Double> tblclmCostoPorTipo;
+    @FXML private TableColumn<ResumenTipoEvento, Double> tblclmCostoPromedio;
+    @FXML private Label cantidadTipo;
+    @FXML private Label resultadosTipo;
 
     
     //Listas segun la fecha y su tipo

@@ -1,14 +1,12 @@
 
 package com.mycompany.proyectopoo;
 
-import Clases.CategoriaServicio;
 import Clases.EstadoEvento;
 import Clases.Evento;
+import Clases.GestionProveedores;
 import Clases.NombresArchivos;
 import Clases.Proveedor;
-import Clases.ServicioProveedor;
 import Clases.TipoEvento;
-import Clases.UnidadCobro;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -31,63 +29,34 @@ public class PantallaPrincipalController implements Initializable {
     
     public static ObservableList<Evento> eventos;
     public static ObservableList<Proveedor> proveedores;
-    public static ObservableList<ServicioProveedor> servicios;
     public static Evento eventoSeleccionado;
     private FilteredList<Evento> EventosFiltrados;
     private SortedList<Evento> EventosOrdenados;
     
-    @FXML
-    private Button btnAgregarEvento;
-    
-    @FXML
-    private Button btnProveedores;
-    
-    @FXML
-    private Button btnverEventoSeleccionado;
-    
-    @FXML
-    private ComboBox <String> cboMeses;
-    
-    @FXML
-    private TableColumn<Evento, String> clmCostoFinal;
+    // Controles de filtros y acciones
+    @FXML private ComboBox<String> cboMeses;
+    @FXML private Button btnAgregarEvento;
+    @FXML private Button btnverEventoSeleccionado;
+    @FXML private Button btnProveedores;
+    @FXML private Button btnReportes;
 
-    @FXML
-    private TableColumn<Evento, LocalDate> clmFechaEvento;
-
-    @FXML
-    private TableColumn<Evento, String> clmLugarEvento;
-    
-    @FXML
-    private TableColumn <Evento, Integer> clmNumeroEvento;
-
-    @FXML
-    private TableColumn<Evento, String> clmNombreEvento;
-
-    @FXML
-    private TableColumn<Evento, TipoEvento> clmTipoEvento;
-
-    @FXML
-    private TableColumn<Evento, Integer> clmcantidadInvitados;
-    
-    @FXML
-    private TableColumn<Evento, EstadoEvento> clmEstado;
-
-    @FXML
-    private Label lblCantidadPrecioseventos;
-    
-    @FXML
-    private TableView<Evento> tblEventosMostrados;
-    
-    //Boton de reportes
-    @FXML
-    private Button btnReportes;
+    // Tabla de eventos
+    @FXML private TableView<Evento> tblEventosMostrados;
+    @FXML private TableColumn<Evento, Integer> clmNumeroEvento;
+    @FXML private TableColumn<Evento, String> clmNombreEvento;
+    @FXML private TableColumn<Evento, LocalDate> clmFechaEvento;
+    @FXML private TableColumn<Evento, TipoEvento> clmTipoEvento;
+    @FXML private TableColumn<Evento, String> clmLugarEvento;
+    @FXML private TableColumn<Evento, Integer> clmcantidadInvitados;
+    @FXML private TableColumn<Evento, EstadoEvento> clmEstado;
+    @FXML private TableColumn<Evento, String> clmCostoFinal;
+    @FXML private Label lblCantidadPrecioseventos;
     
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         eventos = FXCollections.observableArrayList();
         proveedores = FXCollections.observableArrayList();
-        servicios = FXCollections.observableArrayList();
         ObservableList<String> meses = FXCollections.observableArrayList("Todos");
         for (Month m : Month.values()) {
                 String nombre = m.getDisplayName(TextStyle.FULL, new Locale("es", "ES"));
@@ -96,28 +65,11 @@ public class PantallaPrincipalController implements Initializable {
         cboMeses.setItems(meses);
         cboMeses.getSelectionModel().selectFirst();
         
-        //carga de los archivos servicio, eventos y proveedores
-        try(ObjectInputStream flujoEntrada = new ObjectInputStream(new FileInputStream(NombresArchivos.ARCHIVO_PROVEEDORES.getTexto()))){
-           while(true){
-               proveedores.add((Proveedor)flujoEntrada.readObject());
-           }
-        }catch(IOException e){
-            e.getMessage();
-        } catch (ClassNotFoundException ex) {
-            System.getLogger(PantallaPrincipalController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }
+        // Carga el gestor con el mismo formato usado para guardar proveedores.
+        GestionProveedores gestionProveedores = GestionProveedores.cargarDesdeArchivo();
+        proveedores.setAll(gestionProveedores.getListaProveedores());
         
-        ///hay que cargar todos los servicios aca.
-        try(ObjectInputStream flujoEntrada = new ObjectInputStream(new FileInputStream(NombresArchivos.ARCHIVO_SERVICIOS.getTexto()))){
-           while(true){
-               servicios.add((ServicioProveedor)flujoEntrada.readObject());
-           }
-        }catch(IOException e){
-            e.getMessage();
-        } catch (ClassNotFoundException ex) {
-            System.getLogger(PantallaPrincipalController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }
-        
+        //Carga del archivo eventos
         try(ObjectInputStream flujoEntrada = new ObjectInputStream(new FileInputStream(NombresArchivos.ARCHIVO_EVENTOS.getTexto()))){
            while(true){
                eventos.add((Evento)flujoEntrada.readObject());
@@ -152,9 +104,6 @@ public class PantallaPrincipalController implements Initializable {
         EventosOrdenados.comparatorProperty().bind(tblEventosMostrados.comparatorProperty());
         tblEventosMostrados.setItems(EventosOrdenados);
         
-        
-        //solo prueba para verificar si carga bien
-        servicios.add(new ServicioProveedor("comida",CategoriaServicio.ALIMENTACION,10,UnidadCobro.POR_INVITADO));
         
         cboMeses.valueProperty().addListener((obs, viejo, nuevo) -> aplicarFiltro());
     }    

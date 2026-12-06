@@ -3,7 +3,6 @@ package com.mycompany.proyectopoo;
 import Clases.*;
 import static Clases.NombresArchivos.*;
 import static com.mycompany.proyectopoo.PantallaPrincipalController.eventos;
-import static com.mycompany.proyectopoo.PantallaPrincipalController.servicios;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
@@ -31,83 +30,39 @@ public class PantallaEdicionEventoController implements Initializable {
     int indiceEvento;//indice que se carga a partir de la cantidad de eventos guardados en el txt.
     
     
-    @FXML
-    private Button btnEditar;
-    
-    @FXML
-    private Button btnCancelar;
+    // Datos generales del evento
+    @FXML private TextField txtNombreEvento;
+    @FXML private TextField txtNombreCliente;
+    @FXML private TextField txtContactoCliente;
+    @FXML private TextField txtLugarEvento;
+    @FXML private ComboBox<TipoEvento> cboTipoEvento;
+    @FXML private DatePicker dpFecha;
+    @FXML private Spinner<Integer> spHora;
+    @FXML private Spinner<Integer> spMinuto;
+    @FXML private Spinner<Integer> spDuracionHoras;
+    @FXML private Spinner<Integer> spCantidadInvitados;
 
-    @FXML
-    private Button btnConfirmar;
+    // Catálogo de servicios disponibles
+    @FXML private TableView<ServicioProveedor> tblServicios;
+    @FXML private TableColumn<ServicioProveedor, String> clmNombreServicio;
+    @FXML private TableColumn<ServicioProveedor, Double> clmCostoUnitario;
+    @FXML private TableColumn<ServicioProveedor, UnidadCobro> clmUnidadCobro;
+    @FXML private Label lblCostoServicioSeleccionado;
+    @FXML private Button btnAgregarServicio;
 
-    @FXML
-    private Button btnCotizar;
-    
-    @FXML
-    private Button btnVolver;
+    // Servicios contratados para el evento
+    @FXML private TableView<ServicioProveedor> tblServicioContratado;
+    @FXML private TableColumn<ServicioProveedor, String> clmServicioContradado;
+    @FXML private TableColumn<ServicioProveedor, String> clmTotalServicio;
+    @FXML private Label lblCostoAcumulado;
+    @FXML private Button btnQuitarServicio;
 
-    @FXML
-    private ComboBox<TipoEvento> cboTipoEvento;
-
-    @FXML
-    private DatePicker dpFecha;
-
-    @FXML
-    private Spinner<Integer> spCantidadInvitados;
-
-    @FXML
-    private Spinner<Integer> spDuracionHoras;
-
-    @FXML
-    private Spinner<Integer> spHora;
-
-    @FXML
-    private Spinner<Integer> spMinuto;
-
-    @FXML
-    private TextField txtContactoCliente;
-
-    @FXML
-    private TextField txtLugarEvento;
-
-    @FXML
-    private TextField txtNombreCliente;
-
-    @FXML
-    private TextField txtNombreEvento;
-    
-    @FXML
-    private TableView<ServicioProveedor> tblServicios;
-    
-    @FXML
-    private TableColumn<ServicioProveedor, Double> clmCostoUnitario;
-
-    @FXML
-    private TableColumn<ServicioProveedor, String> clmNombreServicio;
-
-    @FXML
-    private TableColumn<ServicioProveedor, UnidadCobro> clmUnidadCobro;
-    
-    @FXML
-    private Button btnAgregarServicio;
-    
-    @FXML
-    private Button btnQuitarServicio;
-    
-    @FXML
-    private Label lblCostoServicioSeleccionado;
-    
-    @FXML
-    private TableView<ServicioProveedor> tblServicioContratado;
-    
-    @FXML
-    private TableColumn<ServicioProveedor, String> clmServicioContradado;
-
-    @FXML
-    private TableColumn<ServicioProveedor, String> clmTotalServicio;
-    
-    @FXML
-    private Label lblCostoAcumulado;
+    // Acciones del evento
+    @FXML private Button btnCotizar;
+    @FXML private Button btnEditar;
+    @FXML private Button btnConfirmar;
+    @FXML private Button btnCancelar;
+    @FXML private Button btnVolver;
   
     
     
@@ -122,8 +77,17 @@ public class PantallaEdicionEventoController implements Initializable {
         spHora.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 23, 0));
         spMinuto.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 59, 0));
         
-        //Carga de la lista de servicios para el evento
-        tblServicios.setItems(servicios);
+        // Carga los servicios activos de todos los proveedores activos.
+        GestionProveedores gestionProveedores = GestionProveedores.cargarDesdeArchivo();
+        ObservableList<ServicioProveedor> serviciosDisponibles = FXCollections.observableArrayList();
+        for (Proveedor proveedor : gestionProveedores.obtenerProveedoresActivos()) {
+            for (ServicioProveedor servicio : proveedor.getListaServicios()) {
+                if (servicio.isActivo()) {
+                    serviciosDisponibles.add(servicio);
+                }
+            }
+        }
+        tblServicios.setItems(serviciosDisponibles);
         clmCostoUnitario.setCellValueFactory(new PropertyValueFactory<>("costoUnitario"));
         clmNombreServicio.setCellValueFactory(new PropertyValueFactory<>("descripcion"));
         clmUnidadCobro.setCellValueFactory(new PropertyValueFactory<>("unidadCobro"));
