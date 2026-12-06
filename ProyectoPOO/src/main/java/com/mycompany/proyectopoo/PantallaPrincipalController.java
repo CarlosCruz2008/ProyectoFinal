@@ -4,12 +4,17 @@ package com.mycompany.proyectopoo;
 import Clases.EstadoEvento;
 import Clases.Evento;
 import Clases.GestionProveedores;
+import Clases.CategoriaServicio;
 import Clases.NombresArchivos;
 import Clases.Proveedor;
+import Clases.ServicioProveedor;
 import Clases.TipoEvento;
+import Clases.UnidadCobro;
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.URL;
 import java.time.LocalDate;
 import java.util.ResourceBundle;
@@ -81,7 +86,10 @@ public class PantallaPrincipalController implements Initializable {
         } catch (ClassNotFoundException ex) {
             System.getLogger(PantallaPrincipalController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
-        
+
+        if (eventos.isEmpty()) {
+            cargarEventosIniciales();
+        }
         
         clmNumeroEvento.setCellValueFactory(new PropertyValueFactory<>("indice"));
         clmNombreEvento.setCellValueFactory(new PropertyValueFactory<>("nombreEvento"));
@@ -142,9 +150,9 @@ public class PantallaPrincipalController implements Initializable {
             totalDeEventos += eventos.get(i).getCostoTotal();
             }
         }
-        lblCantidadPrecioseventos.setText(String.format("Total de eventos : L.%.2f",totalDeEventos));
+        lblCantidadPrecioseventos.setText(String.format("Total de eventos : L. %.2f",totalDeEventos));
     }
-    
+
      private void aplicarFiltro() {
         int indiceMes = cboMeses.getSelectionModel().getSelectedIndex(); //0 son todos 1 enero y asi
 
@@ -153,4 +161,47 @@ public class PantallaPrincipalController implements Initializable {
             return Evento.getFechaEvento().getMonthValue() == indiceMes;
         });
     }
+     
+    private void cargarEventosIniciales() {
+        LocalDate hoy = LocalDate.now();
+
+        Evento boda = new Evento(1, "Boda", "Javier",
+                "9991-2345", TipoEvento.BODA, hoy.plusDays(20), 17, 0,
+                6, "Jardín Los Olivos", 120);
+        boda.agregarServicio(new ServicioProveedor("Banquete para invitados",
+                CategoriaServicio.ALIMENTACION, 450.00, UnidadCobro.POR_INVITADO));
+
+        Evento cumpleanos = new Evento(2, "Cumpleaños", "Daniela",
+                "9876-5432", TipoEvento.CUMPLEANOS, hoy.plusDays(35), 15, 30,
+                4, "Salón Las Palmas", 45);
+        cumpleanos.agregarServicio(new ServicioProveedor("Decoración y montaje",
+                CategoriaServicio.DECORACION, 6500.00, UnidadCobro.POR_EVENTO));
+
+        Evento graduacion = new Evento(3, "Graduación  2027", "Carlos",
+                "9988-7766", TipoEvento.GRADUACION, hoy.plusDays(50), 18, 0,
+                5, "Centro de Convenciones", 180);
+        graduacion.agregarServicio(new ServicioProveedor("Sonido e iluminación",
+                CategoriaServicio.SONIDO_LUCES, 1800.00, UnidadCobro.POR_HORA));
+
+        Evento corporativo = new Evento(4, "Aniversario", "Fernanda",
+                "2234-5678", TipoEvento.CORPORATIVO, hoy.plusDays(70), 19, 0,
+                4, "Hotel Plaza", 90);
+        corporativo.agregarServicio(new ServicioProveedor("Fotografía del evento",
+                CategoriaServicio.FOTOGRAFIA, 2200.00, UnidadCobro.POR_EVENTO));
+
+        eventos.addAll(boda, cumpleanos, graduacion, corporativo);
+        guardarEventosIniciales();
+    }
+
+    private void guardarEventosIniciales() {
+        try (ObjectOutputStream flujoSalida = new ObjectOutputStream(
+                new FileOutputStream(NombresArchivos.ARCHIVO_EVENTOS.getTexto()))) {
+            for (Evento evento : eventos) {
+                flujoSalida.writeObject(evento);
+            }
+        } catch (IOException e) {
+            e.getMessage();
+        }
+    }
+    
 }

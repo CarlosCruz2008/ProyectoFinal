@@ -5,19 +5,16 @@
 package com.mycompany.proyectopoo;
 
 import Clases.*;
+import java.io.IOException;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
+import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
 
 /**
  *
@@ -28,6 +25,7 @@ public class PantallaProveedoresController {
     //primero los nombres de los fx:id de c/u sobreescritos
     
     //controles de la parte de proveedores
+    @FXML private Button btnVolver;
     @FXML private TableView<Proveedor> tlbProveedor; 
     @FXML private TableColumn<Proveedor, String> colNombreProv; 
     @FXML private TableColumn<Proveedor, String> colContactoProv; 
@@ -322,6 +320,12 @@ public class PantallaProveedoresController {
         cboCategoria.getSelectionModel().clearSelection();
         cboUnidadCobro.getSelectionModel().clearSelection();
         tblServicios.getSelectionModel().clearSelection();
+    }
+    
+    @FXML
+    private void cambiarPantallaPrincipal() throws IOException {
+        Stage ventana = (Stage) btnVolver.getScene().getWindow();
+        ventana.close();
     }
 
     //metodos para reutilizar o auxiliares
