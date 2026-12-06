@@ -57,6 +57,8 @@ public class PantallaPrincipalController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         eventos = FXCollections.observableArrayList();
         proveedores = FXCollections.observableArrayList();
+        
+        //carga de todos los meses en el combobox y seleccion de la opcion "todos"
         ObservableList<String> meses = FXCollections.observableArrayList("Todos");
         for (Month m : Month.values()) {
                 String nombre = m.getDisplayName(TextStyle.FULL, new Locale("es", "ES"));
@@ -98,27 +100,30 @@ public class PantallaPrincipalController implements Initializable {
             cargarCostoTotalDeEventos();
         });
         
-        //para buscar los eventos por mes
+        //inicializacion de arrays para que se pueda buscar dentro de ellas
         EventosFiltrados = new FilteredList<>(eventos, r -> true);
         EventosOrdenados = new SortedList<> (EventosFiltrados); 
         EventosOrdenados.comparatorProperty().bind(tblEventosMostrados.comparatorProperty());
         tblEventosMostrados.setItems(EventosOrdenados);
         
-        
+        //listener que activa el metodo de filtrar metodos cada vez que se cambia el valor del cbomeses
         cboMeses.valueProperty().addListener((obs, viejo, nuevo) -> aplicarFiltro());
     }    
     
+    //cambio a pestaña de edicion
     @FXML
     private void cambiarEdicion() throws IOException {
         eventoSeleccionado = tblEventosMostrados.getSelectionModel().getSelectedItem();
         App.AbrirVentanaEncima("PantallaEdicionEvento");
     }
     
+    //cambio a pestaña de agregar evento
     @FXML
     private void AgregarEvento() throws IOException {
         App.AbrirVentanaEncima("PantallaEdicionEvento");
     }
     
+    //abrir ventana proveedores
     @FXML
     private void ventanaProveedores() throws IOException {
         App.AbrirVentanaEncima("PantallaProveedores");
@@ -141,10 +146,10 @@ public class PantallaPrincipalController implements Initializable {
     }
     
      private void aplicarFiltro() {
-        int indiceMes = cboMeses.getSelectionModel().getSelectedIndex(); // 0 = Todos, 1 = Enero...
+        int indiceMes = cboMeses.getSelectionModel().getSelectedIndex(); //0 son todos 1 enero y asi
 
         EventosFiltrados.setPredicate(Evento -> {
-            if (indiceMes <= 0) return true; // "Todos"
+            if (indiceMes <= 0) return true;
             return Evento.getFechaEvento().getMonthValue() == indiceMes;
         });
     }

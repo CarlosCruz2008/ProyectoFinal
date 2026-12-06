@@ -25,9 +25,9 @@ import javafx.stage.Stage;
 public class PantallaEdicionEventoController implements Initializable {
 
     
-    private ObservableList<TipoEvento> tiposEventos;// lista para la combobox de los tipos, GRADUACION etc.
-    private ObservableList<ServicioProveedor> serviciosEvento; //si se selecciona un evento se cargaran los servicios del evento en esta lista.
-    int indiceEvento;//indice que se carga a partir de la cantidad de eventos guardados en el txt.
+    private ObservableList<TipoEvento> tiposEventos;// lista pra la combobox de los tipos, GRADUACION etc
+    private ObservableList<ServicioProveedor> serviciosEvento; //si se selecciona un evento se cargarn los servicios del evento en esta lista
+    int indiceEvento;//indice que se carga a partir de la cantidad de eventos guardados en el txt
     
     
     // Datos generales del evento
@@ -168,20 +168,25 @@ public class PantallaEdicionEventoController implements Initializable {
         });
         
         
-        //CALCULAR EL COSTO ACUMULADO DE LOS SERVICIOS
-        // cuando se agrega o quita un servicio
+        /*cson listeners qeu reaccionan al cambiar las horas,
+        cantidad invitados para actualizar las labels reactiva de los precios*/
+
         calcularCostoAcumulado();
         serviciosEvento.addListener((ListChangeListener<ServicioProveedor>) c -> calcularCostoAcumulado());
-        // se activara cada uno dependiendo si el servicio es por hora, invitados o evento.
-        spCantidadInvitados.valueProperty().addListener((obs, a, n) -> calcularCostoAcumulado());
-        spDuracionHoras.valueProperty().addListener((obs, a, n) -> calcularCostoAcumulado());
-        
+        spCantidadInvitados.valueProperty().addListener((obs, a, n) -> {
+            calcularCostoAcumulado();
+            calcularCostoServicioSeleccionado();
+                    });
+        spDuracionHoras.valueProperty().addListener((obs, a, n) -> {
+            calcularCostoAcumulado();
+            calcularCostoServicioSeleccionado();
+                    });
         
     }    
     
     @FXML
     public void cotizar(){
-        
+        //advertencia en caso de tener los campos vacios
         if (txtNombreEvento.getText().isBlank()
                 || txtNombreCliente.getText().isBlank()
                 || txtContactoCliente.getText().isBlank()
@@ -198,9 +203,12 @@ public class PantallaEdicionEventoController implements Initializable {
             alerta.showAndWait();
             return;
             }
-
+        
+        /*practicamente esto es: si hubo un evento seleccionado crea una cotizacion 
+        a partir de los datos que se agregaron al evento seleccionado.
+        sino crea uno nuevo y agregalo a la lista*/
         Evento ev = PantallaPrincipalController.eventoSeleccionado;
-
+        
         if (ev == null) {
             //si no selecciono ningun evento crea uno nuevo
             ev = new Evento(
@@ -215,7 +223,9 @@ public class PantallaEdicionEventoController implements Initializable {
                     spDuracionHoras.getValue(),
                     txtLugarEvento.getText(),
                     spCantidadInvitados.getValue());
-
+            
+            /*se agregan los servicios que hay en la lista de servicios seleccionados 
+            al evento mediante el metodo agregarServicio*/
             for (ServicioProveedor s : serviciosEvento) {
                 ev.agregarServicio(s);
             }
@@ -374,13 +384,14 @@ public class PantallaEdicionEventoController implements Initializable {
         return eventoActual;
     }
     
-    //metodo que carga datos en la label del metodo seleccionado.
+    //metodo que carga datos en la label del servicio seleccionado.
     private void calcularCostoServicioSeleccionado(){
         ServicioProveedor servicioActual = tblServicios.getSelectionModel().getSelectedItem();
          Double costo = servicioActual.calcularCobro(eventoActual());
         
          lblCostoServicioSeleccionado.setText(String.format("L.%.2f",costo));
     }
+    
     //para label de costo acumulado.
     private void calcularCostoAcumulado() {
         Evento actual = eventoActual();
