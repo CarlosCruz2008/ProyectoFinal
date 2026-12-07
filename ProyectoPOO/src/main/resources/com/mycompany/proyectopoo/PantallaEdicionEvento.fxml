@@ -35,10 +35,8 @@
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <Spinner fx:id="spHora" layoutX="147.0" layoutY="377.0" prefHeight="25.0" prefWidth="84.0" />
-      <Spinner fx:id="spMinuto" layoutX="363.0" layoutY="377.0" prefHeight="25.0" prefWidth="84.0" />
+      <TextField fx:id="txtHora" layoutX="132.0" layoutY="377.0" prefHeight="25.0" prefWidth="82.0" />
       <Label layoutX="27.0" layoutY="381.0" text="Hora" />
-      <Label layoutX="264.0" layoutY="381.0" text="Minuto" />
       <Spinner fx:id="spDuracionHoras" layoutX="363.0" layoutY="420.0" prefHeight="25.0" prefWidth="84.0" />
       <Label layoutX="264.0" layoutY="424.0" text="Duracion (Horas)" />
       <Label layoutX="27.0" layoutY="467.0" text="Lugar" />

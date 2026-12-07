@@ -37,8 +37,7 @@ public class PantallaEdicionEventoController implements Initializable {
     @FXML private TextField txtLugarEvento;
     @FXML private ComboBox<TipoEvento> cboTipoEvento;
     @FXML private DatePicker dpFecha;
-    @FXML private Spinner<Integer> spHora;
-    @FXML private Spinner<Integer> spMinuto;
+    @FXML private TextField txtHora;
     @FXML private Spinner<Integer> spDuracionHoras;
     @FXML private Spinner<Integer> spCantidadInvitados;
 
@@ -74,8 +73,6 @@ public class PantallaEdicionEventoController implements Initializable {
         cboTipoEvento.setItems(tiposEventos);
         spCantidadInvitados.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 500, 1));
         spDuracionHoras.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 24, 1));
-        spHora.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 23, 0));
-        spMinuto.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 59, 0));
         
         // Carga los servicios activos de todos los proveedores activos.
         GestionProveedores gestionProveedores = GestionProveedores.cargarDesdeArchivo();
@@ -124,8 +121,7 @@ public class PantallaEdicionEventoController implements Initializable {
         txtLugarEvento.setText(ev.getLugarEvento());
         cboTipoEvento.setValue(ev.getTipoEvento());
         dpFecha.setValue(ev.getFechaEvento());
-        spHora.getValueFactory().setValue(ev.getHoraEvento().getHour());
-        spMinuto.getValueFactory().setValue(ev.getHoraEvento().getMinute());
+        txtHora.setText(ev.getHoraEvento().toString());
         spDuracionHoras.getValueFactory().setValue(ev.getDuracionHorasEvento());
         spCantidadInvitados.getValueFactory().setValue(ev.getCantidadInvitados());
         }
@@ -186,23 +182,13 @@ public class PantallaEdicionEventoController implements Initializable {
     
     @FXML
     public void cotizar(){
-        //advertencia en caso de tener los campos vacios
-        if (txtNombreEvento.getText().isBlank()
-                || txtNombreCliente.getText().isBlank()
-                || txtContactoCliente.getText().isBlank()
-                || txtLugarEvento.getText().isBlank()
-                || cboTipoEvento.getValue() == null
-                || dpFecha.getValue() == null
-                || serviciosEvento.isEmpty()) {
-            
-            Alert alerta = new Alert(AlertType.INFORMATION);
-            alerta.setTitle("Datos incompletos");
-            alerta.setHeaderText(null);
-            alerta.setContentText("Completa todos los campos antes de cotizar.");
-            alerta.initOwner(App.stage);
-            alerta.showAndWait();
+        if (!validarCampos()) {
             return;
-            }
+        }
+
+        LocalTime horaEvento = leerHora();
+        
+        
         
         /*practicamente esto es: si hubo un evento seleccionado crea una cotizacion 
         a partir de los datos que se agregaron al evento seleccionado.
@@ -218,8 +204,8 @@ public class PantallaEdicionEventoController implements Initializable {
                     txtContactoCliente.getText(),
                     cboTipoEvento.getValue(),
                     dpFecha.getValue(),
-                    spHora.getValueFactory().getValue(),
-                    spMinuto.getValueFactory().getValue(),
+                    horaEvento.getHour(),
+                    horaEvento.getMinute(),
                     spDuracionHoras.getValue(),
                     txtLugarEvento.getText(),
                     spCantidadInvitados.getValue());
@@ -237,8 +223,7 @@ public class PantallaEdicionEventoController implements Initializable {
             ev.setContactoCliente(txtContactoCliente.getText());
             ev.setTipoEvento(cboTipoEvento.getValue());
             ev.setFechaEvento(dpFecha.getValue());
-            ev.setHoraEvento(LocalTime.of(spHora.getValueFactory().getValue(),
-                    spMinuto.getValueFactory().getValue()));
+            ev.setHoraEvento(horaEvento);
             ev.setDuracionHorasEvento(spDuracionHoras.getValue());
             ev.setLugarEvento(txtLugarEvento.getText());
             ev.setCantidadInvitados(spCantidadInvitados.getValue());
@@ -330,8 +315,7 @@ public class PantallaEdicionEventoController implements Initializable {
          dpFecha.setValue(null);
          cboTipoEvento.getSelectionModel().select(null);
          spCantidadInvitados.getValueFactory().setValue(1);
-         spHora.getValueFactory().setValue(0);
-         spMinuto.getValueFactory().setValue(0);
+         txtHora.clear();
          spDuracionHoras.getValueFactory().setValue(1);
     }
 
@@ -340,11 +324,10 @@ public class PantallaEdicionEventoController implements Initializable {
         txtNombreCliente.setEditable(false);
         txtContactoCliente.setEditable(false);
         txtLugarEvento.setEditable(false);
+        txtHora.setEditable(false);
         
         cboTipoEvento.setMouseTransparent(true); 
         dpFecha.setMouseTransparent(true); 
-        spHora.setMouseTransparent(true); 
-        spMinuto.setMouseTransparent(true); 
         spDuracionHoras.setMouseTransparent(true); 
         spCantidadInvitados.setMouseTransparent(true); 
         tblServicioContratado.setMouseTransparent(true);
@@ -356,11 +339,10 @@ public class PantallaEdicionEventoController implements Initializable {
         txtNombreCliente.setEditable(true);
         txtContactoCliente.setEditable(true);
         txtLugarEvento.setEditable(true);
+        txtHora.setEditable(true);
         
         cboTipoEvento.setMouseTransparent(false); 
         dpFecha.setMouseTransparent(false); 
-        spHora.setMouseTransparent(false); 
-        spMinuto.setMouseTransparent(false); 
         spDuracionHoras.setMouseTransparent(false); 
         spCantidadInvitados.setMouseTransparent(false); 
         tblServicioContratado.setMouseTransparent(false);
@@ -376,12 +358,86 @@ public class PantallaEdicionEventoController implements Initializable {
                     txtContactoCliente.getText(),
                     cboTipoEvento.getValue(),
                     dpFecha.getValue(),
-                    spHora.getValueFactory().getValue(),
-                    spMinuto.getValueFactory().getValue(),
+                    obtenerHoraParaCalculo().getHour(),
+                    obtenerHoraParaCalculo().getMinute(),
                     spDuracionHoras.getValue(),
                     txtLugarEvento.getText(),
                     spCantidadInvitados.getValue());
         return eventoActual;
+    }
+
+    private boolean validarCampos() {
+        if (txtNombreEvento.getText().isBlank()) {
+            return mostrarCampoRequerido("Nombre del evento", txtNombreEvento);
+        }
+        if (txtNombreCliente.getText().isBlank()) {
+            return mostrarCampoRequerido("Nombre del cliente", txtNombreCliente);
+        }
+        if (txtContactoCliente.getText().isBlank()) {
+            return mostrarCampoRequerido("Contacto del cliente", txtContactoCliente);
+        }
+        if (cboTipoEvento.getValue() == null) {
+            return mostrarCampoRequerido("Tipo de evento", cboTipoEvento);
+        }
+        if (dpFecha.getValue() == null) {
+            return mostrarCampoRequerido("Fecha", dpFecha);
+        }
+        if (txtHora.getText().isBlank()) {
+            return mostrarCampoRequerido("Hora (formato HH:mm)", txtHora);
+        }
+        if (!txtHora.getText().trim().matches("(?:[01]?\\d|2[0-3]):[0-5]\\d")) {
+            Alert alerta = new Alert(AlertType.WARNING);
+            alerta.setTitle("Hora no válida");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Escribe la hora en formato de 24 horas, por ejemplo 09:30 o 18:45.");
+            alerta.initOwner(App.stage);
+            alerta.showAndWait();
+            txtHora.requestFocus();
+            return false;
+        }
+        if (spDuracionHoras.getValue() == null) {
+            return mostrarCampoRequerido("Duración en horas", spDuracionHoras);
+        }
+        if (txtLugarEvento.getText().isBlank()) {
+            return mostrarCampoRequerido("Lugar del evento", txtLugarEvento);
+        }
+        if (spCantidadInvitados.getValue() == null) {
+            return mostrarCampoRequerido("Cantidad de invitados", spCantidadInvitados);
+        }
+        if (serviciosEvento.isEmpty()) {
+            Alert alerta = new Alert(AlertType.WARNING);
+            alerta.setTitle("Falta seleccionar un servicio");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Agrega al menos un servicio antes de cotizar.");
+            alerta.initOwner(App.stage);
+            alerta.showAndWait();
+            return false;
+        }
+        return true;
+    }
+
+    private boolean mostrarCampoRequerido(String nombreCampo, Control control) {
+        Alert alerta = new Alert(AlertType.WARNING);
+        alerta.setTitle("Campo requerido");
+        alerta.setHeaderText(null);
+        alerta.setContentText("Completa el campo: " + nombreCampo + ".");
+        alerta.initOwner(App.stage);
+        alerta.showAndWait();
+        control.requestFocus();
+        return false;
+    }
+
+    private LocalTime leerHora() {
+        String[] partesHora = txtHora.getText().trim().split(":");
+        return LocalTime.of(Integer.parseInt(partesHora[0]), Integer.parseInt(partesHora[1]));
+    }
+
+    private LocalTime obtenerHoraParaCalculo() {
+        if (txtHora.getText() == null
+                || !txtHora.getText().trim().matches("(?:[01]?\\d|2[0-3]):[0-5]\\d")) {
+            return LocalTime.MIDNIGHT;
+        }
+        return leerHora();
     }
     
     //metodo que carga datos en la label del servicio seleccionado.
