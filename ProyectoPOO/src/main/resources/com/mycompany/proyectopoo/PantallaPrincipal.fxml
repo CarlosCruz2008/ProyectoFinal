@@ -21,8 +21,8 @@
             <TableColumn fx:id="clmNumeroEvento" prefWidth="31.33334445953369" resizable="false" text="No." />
           <TableColumn fx:id="clmNombreEvento" prefWidth="186.66669082641602" resizable="false" text="Nombre Evento" />
           <TableColumn fx:id="clmFechaEvento" minWidth="0.0" prefWidth="78.66664123535156" resizable="false" text="Fecha" />
-            <TableColumn fx:id="clmTipoEvento" prefWidth="87.99995422363281" resizable="false" text="Tipo" />
-            <TableColumn fx:id="clmLugarEvento" prefWidth="210.66665649414062" resizable="false" text="Lugar" />
+            <TableColumn fx:id="clmTipoEvento" prefWidth="120.0" resizable="false" text="Tipo" />
+            <TableColumn fx:id="clmLugarEvento" prefWidth="178.66665649414062" resizable="false" text="Lugar" />
             <TableColumn fx:id="clmcantidadInvitados" minWidth="0.0" prefWidth="0.0" resizable="false" text="Cant. Invitados" />
             <TableColumn fx:id="clmEstado" minWidth="0.0" prefWidth="78.0" resizable="false" text="Estado" />
             <TableColumn fx:id="clmCostoFinal" minWidth="0.0" prefWidth="82.0" resizable="false" text="Costo total" />
