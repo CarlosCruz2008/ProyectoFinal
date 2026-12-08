@@ -342,6 +342,22 @@ public class PantallaEdicionEventoController implements Initializable {
         ServicioProveedor servicio = tblServicios.getSelectionModel().getSelectedItem();
         if (servicio == null) return;
 
+        boolean yaAgregado = serviciosEvento.stream().anyMatch(servicioExistente ->
+                servicioExistente.getDescripcion().trim().equalsIgnoreCase(servicio.getDescripcion().trim())
+                && servicioExistente.getCategoria() == servicio.getCategoria()
+                && servicioExistente.getUnidadCobro() == servicio.getUnidadCobro()
+                && Double.compare(servicioExistente.getCostoUnitario(), servicio.getCostoUnitario()) == 0);
+
+        if (yaAgregado) {
+            Alert alerta = new Alert(AlertType.WARNING);
+            alerta.setTitle("Servicio duplicado");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Este servicio ya está agregado al evento.");
+            alerta.initOwner(App.stage);
+            alerta.showAndWait();
+            return;
+        }
+
         serviciosEvento.add(servicio);
 
         Evento ev = PantallaPrincipalController.eventoSeleccionado;
