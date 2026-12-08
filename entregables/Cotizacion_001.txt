@@ -1,0 +1,26 @@
+============================================================
+              EVENTOS Y MAS, S. DE R.L.
+============================================================
+Cotizacion No.: COT-2026-001
+Fecha de emision: 07/12/2026
+------------------------------------------------------------
+Cliente: Javier
+Contacto: 9991-2345
+Evento: Boda
+Tipo: Boda
+Fecha del evento: 25/12/2026
+Hora: 17:00
+Lugar: Jardín Los Olivos
+Duracion: 6 horas
+Invitados: 120
+------------------------------------------------------------
+DESCRIPCION            PROVEEDOR          UNIDAD              C/U  CANT.    SUBTOTAL
+------------------------------------------------------------
+Banquete para invitados No identificado    Por invitado     450.00    120    54000.00
+------------------------------------------------------------
+                                           SUBTOTAL: L.    54000.00
+                                            ISV 15%: L.     8100.00
+                                              TOTAL: L.    62100.00
+============================================================
+Cotizacion valida por 15 dias.
+Se requiere 50% de anticipo para confirmar.
