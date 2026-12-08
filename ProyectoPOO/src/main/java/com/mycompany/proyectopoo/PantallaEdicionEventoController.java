@@ -3,6 +3,7 @@ package com.mycompany.proyectopoo;
 import Clases.*;
 import static Clases.NombresArchivos.*;
 import static com.mycompany.proyectopoo.PantallaPrincipalController.eventos;
+import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
@@ -19,6 +20,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 
@@ -40,6 +42,7 @@ public class PantallaEdicionEventoController implements Initializable {
     @FXML private TextField txtHora;
     @FXML private Spinner<Integer> spDuracionHoras;
     @FXML private Spinner<Integer> spCantidadInvitados;
+    @FXML private Evento eventoSeleccionado;
 
     // Catálogo de servicios disponibles
     @FXML private TableView<ServicioProveedor> tblServicios;
@@ -180,6 +183,67 @@ public class PantallaEdicionEventoController implements Initializable {
         
     }    
     
+    private void generarArchivoCotizacion(Evento ev) {
+
+        FileChooser selector = new FileChooser();
+
+        selector.setTitle("Guardar cotizacion");
+
+        selector.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter(
+                        "Archivos de texto (*.txt)", "*.txt"));
+
+        selector.setInitialFileName(
+                String.format("Cotizacion_%03d.txt", ev.getIndice()));
+
+        // Abrir ventana para elegir donde guardar
+        File archivo = selector.showSaveDialog(
+                btnCotizar.getScene().getWindow());
+
+        // Si el usuario cancela, salir del metodo
+        if (archivo == null) {
+            return;
+        }
+
+        // Comprobar que tenga extension TXT
+        if (!archivo.getName().toLowerCase().endsWith(".txt")) {
+
+            archivo = new File(
+                    archivo.getAbsolutePath() + ".txt");
+        }
+
+        try {
+
+            // Llamar al generador
+            GeneradorCotizacion.generar(ev, archivo);
+
+            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+
+            alerta.setTitle("Cotizacion");
+            alerta.setHeaderText(
+                    "Cotizacion generada correctamente");
+
+            alerta.setContentText(
+                    "El archivo se guardo en:\n"
+                    + archivo.getAbsolutePath());
+
+            alerta.showAndWait();
+
+        } catch (IOException | IllegalArgumentException e) {
+
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+
+            alerta.setTitle("Error");
+            alerta.setHeaderText(
+                    "No se pudo generar la cotizacion");
+
+            alerta.setContentText(e.getMessage());
+
+            alerta.showAndWait();
+        }
+    }
+    
+    
     @FXML
     public void cotizar(){
         if (!validarCampos()) {
@@ -187,16 +251,17 @@ public class PantallaEdicionEventoController implements Initializable {
         }
 
         LocalTime horaEvento = leerHora();
-        
+
         
         
         /*practicamente esto es: si hubo un evento seleccionado crea una cotizacion 
         a partir de los datos que se agregaron al evento seleccionado.
         sino crea uno nuevo y agregalo a la lista*/
         Evento ev = PantallaPrincipalController.eventoSeleccionado;
-        
+
+        // CREAR UN EVENTO NUEVO
         if (ev == null) {
-            //si no selecciono ningun evento crea uno nuevo
+
             ev = new Evento(
                     indiceEvento++,
                     txtNombreEvento.getText(),
@@ -209,15 +274,17 @@ public class PantallaEdicionEventoController implements Initializable {
                     spDuracionHoras.getValue(),
                     txtLugarEvento.getText(),
                     spCantidadInvitados.getValue());
-            
-            /*se agregan los servicios que hay en la lista de servicios seleccionados 
-            al evento mediante el metodo agregarServicio*/
-            for (ServicioProveedor s : serviciosEvento) {
-                ev.agregarServicio(s);
+
+            // Agregar los servicios contratados
+            for (ServicioProveedor servicio : serviciosEvento) {
+                ev.agregarServicio(servicio);
             }
+
             eventos.add(ev);
+
         } else {
-            // evento seleccionado
+
+            // ACTUALIZAR UN EVENTO EXISTENTE
             ev.setNombreEvento(txtNombreEvento.getText());
             ev.setNombreCliente(txtNombreCliente.getText());
             ev.setContactoCliente(txtContactoCliente.getText());
@@ -229,16 +296,23 @@ public class PantallaEdicionEventoController implements Initializable {
             ev.setCantidadInvitados(spCantidadInvitados.getValue());
         }
 
+        // Cambiar estado del evento
         ev.setEstadoEvento(EstadoEvento.COTIZADO);
 
+        // Guardar los eventos
         guardarArchivo();
 
         PantallaPrincipalController.eventoSeleccionado = ev;
+
         desactivarBotones();
+
         btnCotizar.setDisable(true);
         btnEditar.setDisable(false);
         btnCancelar.setDisable(false);
         btnConfirmar.setDisable(false);
+
+        // GENERAR EL DOCUMENTO DE COTIZACION
+        generarArchivoCotizacion(ev);
     }
     
     @FXML
