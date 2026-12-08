@@ -1,0 +1,22 @@
+INSTRUCCIONES DE EJECUCION - PROYECTO FINAL (GESTION DE EVENTOS)
+
+1. Requisitos previos:
+- Apache NetBeans con soporte para Maven.
+- JDK 17 o superior instalado y configurado en NetBeans (desarrollado y probado con JDK 25 y Target Release 17).
+- JavaFX 21.0.7 (las dependencias se descargan automaticamente con Maven desde el archivo pom.xml).
+- Gluon Scene Builder (opcional para revisar o editar los archivos .fxml).
+
+2. Como abrir el proyecto
+- Clonar o descargar el repositorio ProyectoFinal.
+- Abrir Apache NetBeans.
+- Ir a File > Open Project y seleccionar la carpeta ProyectoPOO (ubicada dentro de ProyectoFinal).
+
+3. Como ejecutar la aplicacion
+- Esperar a que Maven cargue las dependencias desde el archivo pom.xml.
+- Hacer clic derecho sobre el proyecto ProyectoPOO y seleccionar Clean and Build.
+- Ejecutar el proyecto con Run Project (clase principal configurada en pom.xml: com.mycompany.proyectopoo.App).
+- Alternativa / respaldo: si com.mycompany.proyectopoo.App no compila, no corre o presenta problemas al ejecutar, ejecutar la clase 'NewMain' dentro
+del package 'com.mycompany.proyectopoo' como segunda opcion.
+
+4. Archivos adicionales
+- Cotizacion de ejemplo generada por el sistema: entregables/Cotizacion_001.txt
