@@ -62,7 +62,7 @@
                     <content>
                       <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="589.0">
                            <children>
-                              <TableView fx:id="tbTablaFechas" layoutX="13.0" layoutY="13.0" prefHeight="180.0" prefWidth="888.0">
+                              <TableView fx:id="tbTablaFechas" layoutX="-4.0" layoutY="-4.0" prefHeight="197.0" prefWidth="905.0">
                                 <columns>
                                   <TableColumn fx:id="tbclmNombreEvento" prefWidth="300.00001525878906" text="Nombre del evento" />
                                   <TableColumn fx:id="tblclmFechaEvento" prefWidth="315.99998474121094" text="Fecha" />
@@ -127,7 +127,7 @@
                         </Label>
                      </children>
                   </HBox>
-                  <Button fx:id="btConsultarPorTipo" alignment="CENTER" mnemonicParsing="false" onAction="#ConsultarPorTipo" prefHeight="35.0" prefWidth="175.0" text="Consultar Por Fechas" />
+                  <Button fx:id="btConsultarPorTipo" alignment="CENTER" mnemonicParsing="false" onAction="#ConsultarPorTipo" prefHeight="35.0" prefWidth="175.0" text="Consultar Por Tipos" />
                </children>
             </VBox>
          </children>
